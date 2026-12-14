@@ -7,21 +7,28 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
+      # The Legacy Connector these features build against: the main mod. Loader API 1.0 and Addon API 0.5 (class patches, entity views,
+      # the 1.7.10 placement hook, translations, ...) are in its pull request 556 until it is merged; drop the ref line after that.
       - uses: actions/checkout@v4
         with:
           repository: KyleBeep/Legacy-Connector
+          ref: refs/pull/556/head
           path: legacyconnector
       - uses: actions/setup-java@v4
         with:
           distribution: temurin
           java-version: 21
       - uses: gradle/actions/setup-gradle@v4
-      # The addon API jar is built from the main repository's master; nothing binary is committed here.
+      # The addon API jar is built from that checkout; nothing binary is committed here. The features compile against the API jar
+      # only (its api.loader part included); EarlyWindow also uses the loader jar, which apiJar builds too.
       - name: Build the Legacy Connector API jar
         working-directory: legacyconnector
         run: ./gradlew apiJar -q
       - name: Build and test Extras
-        run: ./gradlew build -PlegacyApiJar="$(ls legacyconnector/build/dist/legacyconnector-api-*.jar | grep -v sources | head -1) -PlegacyLoaderJar="$(ls legacyconnector/loader/build/libs/legacyconnector-loader-*.jar | grep -v sources | head -1)"
+        run: |
+          api="$(ls legacyconnector/build/dist/legacyconnector-api-*.jar | grep -v sources | head -1)"
+          loader="$(ls legacyconnector/loader/build/libs/legacyconnector-loader-*.jar | grep -v sources | head -1)"
+          ./gradlew build -PlegacyApiJar="$api" -PlegacyLoaderJar="$loader"
       - uses: actions/upload-artifact@v4
         with:
           name: legacyconnector-extras

@@ -51,4 +51,7 @@ public interface ExtrasFeature {
 
     /** NeoForge's {@code RegisterCapabilitiesEvent}, when the feature is active (registries are complete). */
     default void registerCapabilities(net.neoforged.neoforge.capabilities.RegisterCapabilitiesEvent event) {}
+
+    /** The feature's own options, defined in section {@code options.<key>} of the config file (read them with {@link ExtrasConfig#option}). */
+    default void defineOptions(net.neoforged.neoforge.common.ModConfigSpec.Builder builder) {}
 }

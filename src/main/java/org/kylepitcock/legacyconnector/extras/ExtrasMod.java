@@ -28,6 +28,8 @@ public final class ExtrasMod {
         });
         modBus.addListener((FMLCommonSetupEvent event) -> each(ExtrasFeature::commonSetup));
         modBus.addListener((RegisterCapabilitiesEvent event) -> each(f -> f.registerCapabilities(event)));
+        // always registered (optional on both sides), so the network handshake does not depend on the feature switches
+        modBus.addListener(org.kylepitcock.legacyconnector.extras.ports.hooks.PortFxPayload::register);
         if (FMLEnvironment.dist == Dist.CLIENT) {
             ExtrasClient.register(container);
             modBus.addListener((FMLClientSetupEvent event) -> each(ExtrasFeature::clientSetup));

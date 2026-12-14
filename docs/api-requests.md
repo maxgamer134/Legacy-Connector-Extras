@@ -91,3 +91,23 @@ Port fixes and the Thaumcraft merge are bytecode edits during jar translation. A
 `org.kylepitcock.legacyconnector.loader.api.JarPatch { boolean applies(JarInfo); byte[] patchClass(String name, byte[] bytes); }` found with `ServiceLoader` from
 mod jars in the FML service layer (an add-on is a game-layer mod and starts too late). This is a bigger design and security decision; it is listed so the
 maintainer can say no. Everything that needs it stays in the main mod or upstream until then.
+
+**In the main mod's pull request 556 (branch `loader-class-patches`):** loader API 1.0, the interface
+`org.kylepitcock.legacyconnector.api.loader.LegacyClassPatcher` in the API jar (`configure(gameDirectory)`, `targets(minecraftVersion)`,
+`patch(ClassNode, minecraftVersion)`), found in jars directly in `mods/` and loaded in a class loader of their own under the loader's. Patches run on
+the remapped classes before the layer's own rewrites; a patch that throws is rolled back; classes of the patcher's jar count as present when
+linking; the patcher jar is part of each patched jar's cache key; switches `addons.classPatches` and `addons.classPatches.<id>`. Together with
+API 0.5's `LegacyApi.minecraftClass` (the hosted legacy Minecraft/Forge classes, for `LegacyAccess`), `LegacyEntities`, `LegacyEffects`,
+`LegacyWorlds.bottomY/topY/particle/shownPosition` and `LegacyItems.breakingTool/attackSpeed`, which the port fixes' hooks and the Thaumcraft merge use
+instead of the shim's classes and core internals.
+
+## R7. Found while moving the port fixes onto the public API (done, API 0.5)
+
+- **A legacy AI task from a modern goal**: `LegacyEntities.aiTask(Object legacyLiving, int mutexBits, Function<PathfinderMob, Goal> goal)`, a 1.7.10-family or
+  1.12.2 `EntityAIBase` that runs the goal (what the layer's own tasks do). Natura's barley-only tempt fix uses it.
+- **A legacy world's modern level**: `LegacyWorlds.fromLegacy(Object legacyWorld)`, the inverse of `toLegacy`, for server and client levels and for the
+  full level behind a world-generation region. The hooks use it wherever they need a level; where the layer's own code used the live level only (block
+  updates, particles, entities), they also check that the world is the level's own view (`toLegacy` of that level), so nothing reaches the level from a
+  generation thread.
+
+Both are in the main mod's pull request 556 (API 0.5).
