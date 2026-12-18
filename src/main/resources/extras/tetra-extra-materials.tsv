@@ -221,3 +221,10 @@ pastel:onyx_shard	gem	drop	1	Pastel onyx (deep geodes)
 pastel:moonstone_shard	gem	drop	2	Pastel moonstone (Deeper Down)
 pastel:pure_malachite	gem	ritual	2	Pastel pure malachite
 pastel:dragonbone_chunk	bone	drop	3	Pastel dragonbone
+# LC Test Pack (2026-12-18): the Aether (1.7.10) and Twilight Forest 1.12.2 materials whose item is not named x_gem/x_ingot
+aether:enchantedgravitite,aether:enchanted_gravitite	metal	ritual	2	the Aether: gravitite ore enchanted with ambrosium in the Altar
+aether:zanitegemstone,aether:zanite_gemstone	gem	drop	1	the Aether: zanite ore in the floating islands
+aether:holystone	stone	drop	1	the Aether's common rock
+aether:skyrootplank,aether:skyroot_plank	wood	craft	1	the Aether's skyroot logs
+twilightforest:naga_scale	scale	drop	2	Twilight Forest: the Naga, its first boss
+twilightforest:arctic_fur	skin	drop	2	Twilight Forest: arctic foxes and yetis

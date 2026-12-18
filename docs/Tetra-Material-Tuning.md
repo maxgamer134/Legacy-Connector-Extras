@@ -137,8 +137,8 @@ enchantability x 6 (iron 14 -> 84, diamond 10 -> 60), raised by rank, unless the
 Other older-mod tool materials, and why they have no row: Ganys End endium (131 uses) and Gamandium (200) are under
 the 250-use floor. Reinforced endium, CandyCraft PEZ and Honey, Electroblob's MAGICAL, Forbidden Magic's Bloodsucker,
 Magic Cookies and Ichor are single tools or items with no ingot to match. Twilight Forest 1.12.2's ironwood, steeleaf,
-knightmetal and fiery come with Tetranomicon's own `twilightforest_*` materials, which this table does not reach. They
-apply as Tetranomicon tuned them for modern Twilight Forest (see "Found in passing").
+knightmetal and fiery: with Tetranomicon in the pack its own `twilightforest_*` materials claim the ingots and win; without it
+(the LC Test Pack) they get this table's rows (see "LC Test Pack" below).
 
 **Reinforced and Unbreaking.** Tinkers' Reinforced takes the best level among a tool's parts and skips 10% of wear per
 level. Tinkers' iron is Reinforced I, and Tetra's iron carries no effect, so only level II and up counts. Tetra's
@@ -545,6 +545,63 @@ How the list works (generic, `tetra-extra-materials.tsv`):
   name (three mods' "Obsidian rod", Middle-earth's and Pastel's topaz) are told apart: every one but the first (an unqualified key first)
   gets its mod's name in front ("Redstone Arsenal obsidian rod", "Pastel topaz"). Gem sockets take the final name, renames included;
 
+### LC Test Pack (2026-12-18)
+
+The pack the layer is tested with (CurseForge "LC Test Pack", 172 mods, NeoForge 21.1.268). Its legacy mods bring metals the
+earlier lists did not cover, and some of its modern mods make old materials cheaper, so two ranks moved. Researched from the
+pack's own jars and configs (ore generation as the pack ships it). Without Tetranomicon in the pack, every ingot below with
+real tools (Ender IO's dark steel, end steel and stellar alloy, Twilight Forest's four, Thermal's tin) is generated anyway;
+the rest are generated because they have a row.
+
+Ranks that moved (cheapest route across the pack):
+
+| material | was | now | why |
+|---|---|---|---|
+| platinum | R3, 1400 / 6.6 | R2 top, 800 / 5.6, iron tier | Create Propulsion adds a common overworld platinum ore (7 + 4 tries of 4-8) |
+| mithril | R4, 2500 / 7.8 | R3 top, 1900 / 7.6 | Iron's Spells mithril ore deep in deepslate (7 tries of 3, y -63..-38), 4 blasted scraps an ingot: like ancient debris, cheaper than LOTR's Misty Mountains ore |
+| dark steel | no effect | energized 1 | Ender IO's Empowered upgrade runs dark steel, end steel and stellar alloy tools on energy |
+
+New rows:
+
+| material | mod | route | rank | dur / hardness / eff | effect |
+|---|---|---|---|---|---|
+| tin | Thermal Foundation | common ore, furnace | R1 | 220 / 5 / 6 | |
+| aluminum | Immersive Engineering | bauxite ore (8 veins of 4), furnace; light | R1 | 240 / 4.8 / 8 | |
+| crude steel | Ender IO Endergy | alloy smelter: iron, cobblestone, clay | R2 low | 380 / 5.4 / 6.6 | |
+| conductive iron | Ender IO | alloy smelter: iron, redstone | R2 low | 400 / 5.4 / 7 | |
+| brass | Create (also IE/II) | mixing copper + zinc | R2 | 480 / 5.4 / 7.6 | |
+| constantan | Immersive Engineering | copper + nickel dust; nickel uncommon | R2 | 560 / 5.6 / 7 | |
+| electrical steel | Ender IO | alloy smelter: iron, coal dust, silicon | R2 | 600 / 5.8 / 7.6 | |
+| pulsating iron | Ender IO | alloy smelter: iron, ender pearl | R2 | 640 / 5.6 / 8 | |
+| energetic alloy, energetic silver | Ender IO, Endergy | gold or silver + redstone + glowstone; soft and precious | R2 | 260-280 / 4.6 / 11-11.5 | |
+| vibrant alloy, vivid alloy | Ender IO, Endergy | energetic alloy or silver + ender pearl | R2 top | 760-780 / 5.6 / 9-9.2 | |
+| arcane | Iron's Spells | 8 arcane essence around an iron, copper or gold ingot | R2 | 560 / 5.6 / 8.4 | stabilizing 20 |
+| astral starmetal | Astral Sorcery | iron ore in liquid starlight (early magic), smelted | R2 top | 800 / 6 / 8.6 | stabilizing 20 |
+| aquamarine (gem) | Astral Sorcery | aquamarine shale in sand by water | R1 | 600 / 4.9 / 6.6 | |
+| signalum, lumium | Thermal Expansion | copper/tin + silver + destabilized redstone / energized glowstone, induction smelter | R3 | 950-1000 / 5.8-6 / 10-10.5 | |
+| khnumite | Atum 2 | khnumite ore in the Atum dimension | R3 | 900 / 6 / 7.6 | |
+| ironwood | Twilight Forest | liveroot + iron + gold nugget, smelted | R3 | 1100 / 6.2 / 8, iron tier | |
+| steeleaf | Twilight Forest | steeleaf leaves; light and springy | R3 | 900 / 6.4 / 9.6 | prosperous 1 (TF's steeleaf pickaxe has Fortune) |
+| soularium | Ender IO | gold + soul sand (Nether) | R3 | 950 / 6.2 / 7.6 | |
+| tungsten | Immersive Intelligence | uncommon deep ore, arc furnace only; hard and heavy | R3 | 1700 / 7 / 8.5 | |
+| crystalline alloy | Ender IO Endergy | gold + pulsating crystal + glowstone | R3 | 1400 / 6.6 / 9.6 | |
+| nethersteel | Create Big Cannons | heated mixing: 1 netherite scrap + 4 steel -> 8 | R3 top | 1850 / 7.4 / 9.6 | |
+| zanite (gem) | the Aether | common ore of the floating islands | R3 | 1000 / 5.8 / 8.4, iron tier | |
+| holystone (stone), skyroot (wood) | the Aether | the dimension's rock and trees | R3 | 300 / 4.6 / 5; 110 / 3.6 / 2.5 | |
+| naga scale, arctic fur | Twilight Forest | the Naga; arctic foxes and yetis | R3 | 600; 450 | |
+| end steel | Ender IO | dark steel + end stone + obsidian | R4 | 2200 / 7.4 / 10.4 | energized 1 |
+| gravitite | the Aether | deep ore enchanted with ambrosium in the Altar | R4 | 2000 / 7.4 / 10 | |
+| knightmetal | Twilight Forest | armor shards from the Knight Phantoms' stronghold | R4 | 2300 / 7.8 / 10 | armorPenetration 20 (TF: more damage to armored targets) |
+| melodic alloy | Ender IO Endergy | end steel + chorus fruit + crystalline alloy | R4 top | 2300 / 7.6 / 10.6 | |
+| pyrium | Iron's Spells | only the Nether citadel's vault; blasts into 5 ancient debris | R5 low | 3100 / 9 / 12 | |
+| fiery | Twilight Forest | fiery blood (Hydra) or tears (Ur-Ghast) + iron | R5 | 3300 / 9.4 / 12.5 | |
+| stellar alloy | Ender IO Endergy | melodic alloy + nether star + end stone; Ender IO's last alloy | R5 top | 3700 / 9.6 / 13.5 | energized 2 |
+
+Left without a row (no tools of their own and nothing Tetra-like about them): zinc, uranium, redstone alloy, construction
+alloy, crystalline pink slime, Create Encased chorium, Point Blank gunmetal, CBC Modern Warfare carbon steel and silicon. The
+Aether's item ids are read from its 1.7.10 registry names (`zaniteGemstone` -> `aether:zanitegemstone`); each row also lists the
+`zanite_gemstone` spelling, and the first id present names the material. Not checked in a running game.
+
 ### Found in passing (not stats)
 
 - Redstone Armory checks `Loader.isModLoaded("Thermal Expansion")` and `"Thermal Foundation"` (with spaces), so its
@@ -554,8 +611,9 @@ How the list works (generic, `tetra-extra-materials.tsv`):
 - Shadow World's bloodstone ore generator places azurite ore.
 - TF's mithril (mana infused) ore is not in its ore generation, so TF mithril is unobtainable in survival.
 - Twilight Forest 1.12.2 registers `twilightforest:ironwood_ingot`, `knightmetal_ingot`, `fiery_ingot` and `steeleaf_ingot`, so
-  Tetranomicon's own `twilightforest_*` materials (condition: mod `twilightforest` loaded) apply with Tetranomicon's numbers;
-  this table does not tune materials that another mod ships.
+  Tetranomicon's own `twilightforest_*` materials (condition: mod `twilightforest` loaded) apply with Tetranomicon's numbers
+  when Tetranomicon is installed (a material whose items another add-on already uses is left out); otherwise this table's
+  `ironwood`, `steeleaf`, `knightmetal` and `fiery` rows apply.
 
 Thaumic Horizons (GTNH build) names `gemExquisite` only through GregTech's ore-dictionary helper; with no GregTech in the
 pack it adds no material. ElectriCraft and Solaris register only metals listed above (copper, tin, silver, nickel, mithril).
