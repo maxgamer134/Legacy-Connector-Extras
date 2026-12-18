@@ -559,6 +559,7 @@ Ranks that moved (cheapest route across the pack):
 |---|---|---|---|
 | platinum | R3, 1400 / 6.6 | R2 top, 800 / 5.6, iron tier | Create Propulsion adds a common overworld platinum ore (7 + 4 tries of 4-8) |
 | mithril | R4, 2500 / 7.8 | R3 top, 1900 / 7.6 | Iron's Spells mithril ore deep in deepslate (7 tries of 3, y -63..-38), 4 blasted scraps an ingot: like ancient debris, cheaper than LOTR's Misty Mountains ore |
+| cobalt, ardite | R3 | R3 (unchanged) | the pack's Tinkers config still generates both ores (density 8); TAIGA is not needed for them |
 | dark steel | no effect | energized 1 | Ender IO's Empowered upgrade runs dark steel, end steel and stellar alloy tools on energy |
 
 New rows:
@@ -566,6 +567,7 @@ New rows:
 | material | mod | route | rank | dur / hardness / eff | effect |
 |---|---|---|---|---|---|
 | tin | Thermal Foundation | common ore, furnace | R1 | 220 / 5 / 6 | |
+| zinc | Create, Immersive Intelligence | common ore, furnace; soft and brittle | R1 | 200 / 4.8 / 6.4 | |
 | aluminum | Immersive Engineering | bauxite ore (8 veins of 4), furnace; light | R1 | 240 / 4.8 / 8 | |
 | crude steel | Ender IO Endergy | alloy smelter: iron, cobblestone, clay | R2 low | 380 / 5.4 / 6.6 | |
 | conductive iron | Ender IO | alloy smelter: iron, redstone | R2 low | 400 / 5.4 / 7 | |
@@ -597,7 +599,7 @@ New rows:
 | fiery | Twilight Forest | fiery blood (Hydra) or tears (Ur-Ghast) + iron | R5 | 3300 / 9.4 / 12.5 | |
 | stellar alloy | Ender IO Endergy | melodic alloy + nether star + end stone; Ender IO's last alloy | R5 top | 3700 / 9.6 / 13.5 | energized 2 |
 
-Left without a row (no tools of their own and nothing Tetra-like about them): zinc, uranium, redstone alloy, construction
+Left without a row (no tools of their own and nothing Tetra-like about them): uranium, redstone alloy, construction
 alloy, crystalline pink slime, Create Encased chorium, Point Blank gunmetal, CBC Modern Warfare carbon steel and silicon. The
 Aether's item ids are read from its 1.7.10 registry names (`zaniteGemstone` -> `aether:zanitegemstone`); each row also lists the
 `zanite_gemstone` spelling, and the first id present names the material. Not checked in a running game.
