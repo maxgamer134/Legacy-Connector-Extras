@@ -1,6 +1,6 @@
 # Requests for the Legacy Connector addon API
 
-Extras only uses the public API (`org.kylepitcock.legacyconnector.api`). These additions would let more of
+Extras only uses the public API (`org.kylebeep.legacyconnector.api`). These additions would let more of
 maxgamer134's `content-changes` features move here. They are proposals for the maintainer; nothing in the main repository was changed. All are additions
 (API 0.4), so they keep the stability promise. Per CLAUDE.md's Addon API rules: signatures contain no shim types (legacy objects are `Object`),
 the implementation lives in `api/internal`, and hook calls live in `LegacyLifecycle` (`AddonHost.enter`) or `LegacyConnector.registerCapabilities`.
@@ -88,12 +88,12 @@ Called at REGISTERED, before the core writes the recipes of the generated data p
 ## R6. Loader hook for port fixes (only if the maintainer wants them in an add-on)
 
 Port fixes and the Thaumcraft merge are bytecode edits during jar translation. A loader-level extension point would be needed, for example a service interface
-`org.kylepitcock.legacyconnector.loader.api.JarPatch { boolean applies(JarInfo); byte[] patchClass(String name, byte[] bytes); }` found with `ServiceLoader` from
+`org.kylebeep.legacyconnector.loader.api.JarPatch { boolean applies(JarInfo); byte[] patchClass(String name, byte[] bytes); }` found with `ServiceLoader` from
 mod jars in the FML service layer (an add-on is a game-layer mod and starts too late). This is a bigger design and security decision; it is listed so the
 maintainer can say no. Everything that needs it stays in the main mod or upstream until then.
 
 **In the main mod since its pull request 556 (merged 2026-12-14, nightly 461):** loader API 1.0, the interface
-`org.kylepitcock.legacyconnector.api.loader.LegacyClassPatcher` in the API jar (`configure(gameDirectory)`, `targets(minecraftVersion)`,
+`org.kylebeep.legacyconnector.api.loader.LegacyClassPatcher` in the API jar (`configure(gameDirectory)`, `targets(minecraftVersion)`,
 `patch(ClassNode, minecraftVersion)`), found in jars directly in `mods/` and loaded in a class loader of their own under the loader's. Patches run on
 the remapped classes before the layer's own rewrites; a patch that throws is rolled back; classes of the patcher's jar count as present when
 linking; the patcher jar is part of each patched jar's cache key; switches `addons.classPatches` and `addons.classPatches.<id>`. Together with

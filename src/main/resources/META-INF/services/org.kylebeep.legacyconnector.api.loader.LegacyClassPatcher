@@ -1,0 +1,3 @@
+org.kylebeep.legacyconnector.extras.ports.patch.PortPatcher
+org.kylebeep.legacyconnector.extras.thaumcraft.patch.ThaumcraftMergePatcher
+org.kylebeep.legacyconnector.extras.thaumcraft.patch.ModernAspectsPatcher

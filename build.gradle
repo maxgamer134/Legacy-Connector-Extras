@@ -4,7 +4,7 @@ plugins {
 }
 
 version = project.mod_version
-group = 'org.kylepitcock.legacyconnector.extras'
+group = 'org.kylebeep.legacyconnector.extras'
 base { archivesName = 'legacyconnector-extras' }
 java.toolchain.languageVersion = JavaLanguageVersion.of(21)
 
@@ -53,7 +53,7 @@ tasks.named('processResources') {
 def earlyServices = ['cpw.mods.modlauncher.api.ITransformationService', 'net.neoforged.neoforgespi.locating.IModFileCandidateLocator',
         'net.neoforged.neoforgespi.locating.IModFileReader', 'net.neoforged.neoforgespi.locating.IDependencyLocator',
         'net.neoforged.neoforgespi.earlywindow.GraphicsBootstrapper', 'net.neoforged.neoforgespi.earlywindow.ImmediateWindowProvider']
-def loadingScreen = ['org/kylepitcock/legacyconnector/extras/earlywindow/**',
+def loadingScreen = ['org/kylebeep/legacyconnector/extras/earlywindow/**',
         'META-INF/services/net.neoforged.neoforgespi.earlywindow.ImmediateWindowProvider']
 
 tasks.named('jar') {

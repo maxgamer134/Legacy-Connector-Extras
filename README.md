@@ -59,7 +59,7 @@ Changes apply on the next game start: features register their content while the 
 
 ## Compatibility
 
-Extras uses only the public Legacy Connector addon API (`org.kylepitcock.legacyconnector.api`), so it follows Legacy Connector's API promise:
+Extras uses only the public Legacy Connector addon API (`org.kylebeep.legacyconnector.api`), so it follows Legacy Connector's API promise:
 it does not touch the internals of the main mod. Features whose target mods are missing do nothing.
 
 ## Reporting problems

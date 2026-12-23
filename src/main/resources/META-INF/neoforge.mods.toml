@@ -13,9 +13,9 @@ authors = "KyleBeep, maxgamer134"
 [[mixins]]
 config = "legacyconnector_extras.mixins.json"
 
-# The Legacy Connector addon entry point (org.kylepitcock.legacyconnector.api.LegacyAddon).
+# The Legacy Connector addon entry point (org.kylebeep.legacyconnector.api.LegacyAddon).
 [modproperties.legacyconnector_extras]
-legacyconnector-addon = "org.kylepitcock.legacyconnector.extras.ExtrasAddon"
+legacyconnector-addon = "org.kylebeep.legacyconnector.extras.ExtrasAddon"
 
 [[dependencies.legacyconnector_extras]]
 modId = "neoforge"
