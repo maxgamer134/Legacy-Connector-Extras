@@ -7,12 +7,10 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      # The Legacy Connector these features build against: the main mod. Loader API 1.0 and Addon API 0.5 (class patches, entity views,
-      # the 1.7.10 placement hook, translations, ...) are in its pull request 556 until it is merged; drop the ref line after that.
+      # The Legacy Connector these features build against: the main mod's default branch, so every build checks against the latest API.
       - uses: actions/checkout@v4
         with:
           repository: KyleBeep/Legacy-Connector
-          ref: refs/pull/556/head
           path: legacyconnector
       - uses: actions/setup-java@v4
         with:

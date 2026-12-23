@@ -92,7 +92,7 @@ Port fixes and the Thaumcraft merge are bytecode edits during jar translation. A
 mod jars in the FML service layer (an add-on is a game-layer mod and starts too late). This is a bigger design and security decision; it is listed so the
 maintainer can say no. Everything that needs it stays in the main mod or upstream until then.
 
-**In the main mod's pull request 556 (branch `loader-class-patches`):** loader API 1.0, the interface
+**In the main mod since its pull request 556 (merged 2026-12-14, nightly 461):** loader API 1.0, the interface
 `org.kylepitcock.legacyconnector.api.loader.LegacyClassPatcher` in the API jar (`configure(gameDirectory)`, `targets(minecraftVersion)`,
 `patch(ClassNode, minecraftVersion)`), found in jars directly in `mods/` and loaded in a class loader of their own under the loader's. Patches run on
 the remapped classes before the layer's own rewrites; a patch that throws is rolled back; classes of the patcher's jar count as present when
@@ -110,4 +110,4 @@ instead of the shim's classes and core internals.
   updates, particles, entities), they also check that the world is the level's own view (`toLegacy` of that level), so nothing reaches the level from a
   generation thread.
 
-Both are in the main mod's pull request 556 (API 0.5).
+Both are in the main mod since its pull request 556 (API 0.5, nightly 461).
