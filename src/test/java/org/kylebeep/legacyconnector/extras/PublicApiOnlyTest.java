@@ -31,6 +31,15 @@ class PublicApiOnlyTest {
     /** The packages of these features (and what they share), each with everything below it. */
     private static final List<String> PACKAGES = List.of("twins/", "ports/", "thaumcraft/", "patching/", "legacy/");
 
+    /** The service file is found by the API class's full name: under another one Legacy Connector loads the jar and applies no patch at all. */
+    @Test
+    void theClassPatchersAreFound() {
+        Set<String> found = new TreeSet<>();
+        java.util.ServiceLoader.load(org.kylebeep.legacyconnector.api.loader.LegacyClassPatcher.class).stream()
+                .forEach(p -> found.add(p.type().getSimpleName()));
+        assertTrue(found.containsAll(Set.of("PortPatcher", "ThaumcraftMergePatcher", "ModernAspectsPatcher")), "found: " + found);
+    }
+
     @Test
     void usesOnlyThePublicApi() throws IOException, URISyntaxException {
         Path base = Path.of(HookCalls.class.getProtectionDomain().getCodeSource().getLocation().toURI()); // the main classes
