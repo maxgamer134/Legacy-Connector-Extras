@@ -17,7 +17,8 @@ public final class Features {
             new org.kylepitcock.legacyconnector.extras.create.CreateMachineRecipesFeature(),
             new org.kylepitcock.legacyconnector.extras.twins.VersionTwinsFeature(),
             new org.kylepitcock.legacyconnector.extras.ports.PortFixesFeature(),
-            new org.kylepitcock.legacyconnector.extras.thaumcraft.ThaumcraftMergeFeature());
+            new org.kylepitcock.legacyconnector.extras.thaumcraft.ThaumcraftMergeFeature(),
+            new org.kylepitcock.legacyconnector.extras.thaumcraft.ModernAspectsFeature());
 
     private Features() {}
 

@@ -1,0 +1,125 @@
+# Thaumcraft 4 aspects for items Minecraft 1.7.10 did not have, for the ones that Thaumcraft can not work out from a recipe or an ore dictionary name.
+# item [item ...] = ASPECT amount [ASPECT amount ...]   (names: the constants of thaumcraft.api.aspects.Aspect)
+# {color} stands for the sixteen dye colours. Everything else (stairs, slabs, walls, bricks, waxed and weathered copper ...) follows from these.
+#
+# [tc6]: what Thaumcraft 6 gives the item, at Thaumcraft 4's scale (both list stone, clay, flowers, meat, skulls ...: 5 there is 1 here, 10 is 2,
+# stone's 5 is 2). The others are set after the closest thing Thaumcraft 4 knows.
+
+# --- stone and earth
+granite diorite andesite = EARTH 2                                          # [tc6] as stone
+calcite dripstone_block = EARTH 2
+basalt blackstone = EARTH 2 FIRE 1                                          # as netherrack
+infested_deepslate = EARTH 2 BEAST 1 TRAP 1                                 # as the other infested stones
+reinforced_deepslate = EARTH 4 DARKNESS 4 ORDER 2
+gilded_blackstone = EARTH 2 FIRE 1 METAL 1 GREED 1
+pointed_dripstone = EARTH 1 WATER 1
+rooted_dirt = EARTH 1 PLANT 1
+mud = EARTH 1 WATER 1
+packed_mud = EARTH 2 CROP 1
+dirt_path = EARTH 1 PLANT 1 ORDER 1                                         # [tc6]
+crimson_nylium warped_nylium = EARTH 2 FIRE 1 PLANT 1
+soul_soil = EARTH 1 SOUL 1
+suspicious_sand suspicious_gravel = EARTH 1 ENTROPY 1 SENSES 1
+crying_obsidian = EARTH 2 FIRE 2 DARKNESS 1 MAGIC 1
+ancient_debris = EARTH 1 METAL 3 FIRE 2
+netherite_scrap = METAL 3 FIRE 2
+{color}_glazed_terracotta = EARTH 3 FIRE 1 SENSES 1                         # as stained clay
+{color}_concrete = EARTH 1 ORDER 1 WATER 1
+prismarine_shard = WATER 1 EARTH 1                                          # [tc6]
+prismarine_crystals = WATER 1 CRYSTAL 1 LIGHT 1                             # [tc6]
+tinted_glass = CRYSTAL 1 DARKNESS 1
+
+# --- crystal and sculk
+amethyst_shard = CRYSTAL 1 SENSES 1
+budding_amethyst = CRYSTAL 4 SENSES 1 LIFE 1
+small_amethyst_bud medium_amethyst_bud large_amethyst_bud amethyst_cluster = CRYSTAL 2 SENSES 1
+sculk sculk_vein = DARKNESS 1 SOUL 1
+sculk_catalyst = DARKNESS 2 SOUL 2 LIFE 1
+sculk_sensor = DARKNESS 1 SOUL 1 SENSES 2
+sculk_shrieker = DARKNESS 2 SOUL 2 SENSES 2
+echo_shard = DARKNESS 2 SOUL 2 CRYSTAL 1
+
+# --- the End
+chorus_flower chorus_fruit = ELDRITCH 1 SENSES 1 PLANT 1                    # [tc6]
+chorus_plant = ELDRITCH 1 PLANT 1                                           # [tc6]
+popped_chorus_fruit = ELDRITCH 1 SENSES 1 PLANT 1 FIRE 1                    # [tc6]
+end_rod = LIGHT 1 FIRE 1                                                    # [tc6]
+shulker_shell = ARMOR 2 ELDRITCH 1 BEAST 1 VOID 1                           # [tc6]
+elytra = FLIGHT 4 MOTION 3                                                  # [tc6]
+dragon_breath = DARKNESS 2 ENTROPY 2 FIRE 2 MAGIC 2                         # [tc6]
+dragon_head = DEATH 4 SOUL 4 FIRE 4 DARKNESS 4                              # [tc6]
+{color}_shulker_box = ARMOR 3 ELDRITCH 1 BEAST 1 VOID 4
+
+# --- plants
+cornflower lily_of_the_valley torchflower = PLANT 1 LIFE 1 SENSES 1         # as every flower
+pitcher_plant pink_petals spore_blossom = PLANT 1 LIFE 1 SENSES 1
+wither_rose = PLANT 1 DEATH 1 SENSES 1
+torchflower_seeds pitcher_pod beetroot_seeds = PLANT 1                      # as every seed; [tc6] beetroot
+crimson_fungus = PLANT 1 DARKNESS 1 FIRE 1
+warped_fungus = PLANT 1 DARKNESS 1 ELDRITCH 1
+crimson_roots warped_roots nether_sprouts = PLANT 1 FIRE 1
+weeping_vines twisting_vines = PLANT 1
+warped_wart_block = PLANT 9 MAGIC 9                                         # nine nether warts
+shroomlight = PLANT 2 LIGHT 4
+mushroom_stem = PLANT 2 DARKNESS 1 EARTH 1                                  # as the mushroom blocks
+seagrass kelp = PLANT 1 WATER 1
+dried_kelp = PLANT 1 HUNGER 1
+sea_pickle = WATER 1 LIFE 1 LIGHT 1
+moss_block = PLANT 2
+moss_carpet = PLANT 1
+hanging_roots glow_lichen big_dripleaf small_dripleaf = PLANT 1
+mangrove_roots = TREE 1 PLANT 1
+bamboo = PLANT 1 AIR 1
+sweet_berries = CROP 1 HUNGER 1
+glow_berries = CROP 1 HUNGER 1 LIGHT 1
+beetroot = CROP 1 HUNGER 1 GREED 1                                          # [tc6]
+
+# --- corals: living water; dead ones are stone
+{coral}_coral {coral}_coral_fan = WATER 1 LIFE 1
+{coral}_coral_block = WATER 2 LIFE 2
+dead_{coral}_coral dead_{coral}_coral_fan = EARTH 1 DEATH 1
+dead_{coral}_coral_block = EARTH 2 DEATH 1
+wet_sponge = EARTH 1 TRAP 1 WATER 1                                         # [tc6]
+
+# --- animals and food
+mutton rabbit = FLESH 3 LIFE 1 BEAST 1                                      # [tc6] as pork
+cooked_mutton cooked_rabbit = CRAFT 1 FLESH 3 HUNGER 3                      # [tc6]
+rabbit_hide = CLOTH 1 BEAST 1                                               # [tc6]
+rabbit_foot = BEAST 1 ARMOR 1 MOTION 2 MAGIC 1                              # [tc6]
+turtle_scute armadillo_scute = BEAST 1 ARMOR 1
+turtle_egg frogspawn = SLIME 1 LIFE 1 BEAST 1                               # as an egg
+sniffer_egg = SLIME 2 LIFE 2 BEAST 2
+phantom_membrane = FLIGHT 2 UNDEAD 1
+nautilus_shell = WATER 2 ARMOR 1 GREED 1
+glow_ink_sac = WATER 1 BEAST 1 LIGHT 1
+honeycomb = ORDER 1 BEAST 1
+honey_bottle = HUNGER 2 SLIME 1 CRYSTAL 1
+bee_nest = TREE 2 BEAST 2 FLIGHT 1
+goat_horn = BEAST 2 AIR 2 SENSES 1
+ochre_froglight verdant_froglight pearlescent_froglight = LIGHT 4 SLIME 1
+suspicious_stew = HUNGER 4 PLANT 1 SENSES 1
+pufferfish_bucket salmon_bucket cod_bucket tropical_fish_bucket = METAL 8 VOID 1 WATER 5 FLESH 3 LIFE 1
+axolotl_bucket tadpole_bucket = METAL 8 VOID 1 WATER 5 BEAST 1 LIFE 1
+powder_snow_bucket = METAL 8 VOID 1 COLD 4
+
+# --- treasure and tools without a recipe
+heart_of_the_sea = WATER 8 MAGIC 4 GREED 4
+trident = WEAPON 4 WATER 4 METAL 3
+totem_of_undying = LIFE 5 ORDER 2 ENTROPY 2 UNDEAD 2                        # [tc6]
+heavy_core = METAL 16 AIR 4
+breeze_rod = AIR 4 MAGIC 2                                                  # as a blaze rod
+trial_key = METAL 3 MECHANISM 1
+ominous_trial_key = METAL 3 MECHANISM 1 DARKNESS 2
+ominous_bottle = CRYSTAL 1 DARKNESS 2 POISON 1
+bundle = VOID 2 CLOTH 1
+trial_spawner = BEAST 4 TRAVEL 4 UNDEAD 4 MAGIC 4                            # as a monster spawner
+vault = METAL 4 GREED 8 MECHANISM 2
+bell = METAL 8 GREED 4 SENSES 2
+piglin_head = DEATH 4 SOUL 4 GREED 4
+splash_potion = WATER 1 CRYSTAL 1 ENERGY 1                                  # [tc6]
+lingering_potion = WATER 1 CRYSTAL 1 TRAP 1                                 # [tc6]
+tipped_arrow = WEAPON 1 MAGIC 1                                             # [tc6]
+music_disc_creator music_disc_creator_music_box music_disc_otherside music_disc_relic music_disc_5 music_disc_pigstep music_disc_precipice = SENSES 4 AIR 4 GREED 4
+disc_fragment_5 = SENSES 1 AIR 1 DARKNESS 1
+{sherd}_pottery_sherd = EARTH 1 FIRE 1 MIND 1                               # a brick with a picture
+flower_banner_pattern globe_banner_pattern piglin_banner_pattern flow_banner_pattern guster_banner_pattern = MIND 1 CLOTH 1
