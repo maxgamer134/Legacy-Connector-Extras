@@ -132,7 +132,7 @@ enchantability x 6 (iron 14 -> 84, diamond 10 -> 60), raised by rank, unless the
 | azurite, umarite, bloodstone | Shadow World 500 / 4000 / 1500 uses, enchantability 25 / 14 / 16 | magic 162 / 90 / 108 |
 | meteorite | TAIGA's Tinkers meteorite and Shadow World's METEORITE (5 / 3000 / 20 / 4 / 10, Shadow dimension ore) share the name | R3 either way: the Shadow dimension is R3 too |
 | gelid enderium | Redstone Armory: unbreakable while charged, enchantability 15 | magic 126, energized 2 |
-| dark steel | Ender IO 4 / 2000 / 8 / 3 / 25 | R2 top by its cheap route: 6 / 820, magic 156, energized |
+| dark steel | Ender IO 4 / 2000 / 8 / 3 / 25 | its own: 6 / 2000 / 8, magic 150, energized |
 
 Other older-mod tool materials, and why they have no row: Gamandium (200 uses) is under
 the 250-use floor. Electroblob's MAGICAL, Forbidden Magic's Bloodsucker and Magic Cookies are single tools or items with no
@@ -244,8 +244,14 @@ in front of it, and the ones that are hard to get (R4 and up) pay off clearly. T
 metals'; gems lack flexibility and integrity, stones sit near Tetra's stones until their dimension is boss-gated (dreadstone diamond tier,
 Omothol stone netherite tier), and woods follow the same curve from oak (R1 64-150 uses) to Yggdrasil (900 uses, hardness 7, iron tier).
 
-Caps: durability at most 6500, efficiency at most 17, primary at most 14, reached only by R6; `maxed_forge_hammer` never used for a tier
-or a requirement. Within a band, place the material by its own character (below).
+**Since 2026-12-23 the material's own mod comes first** (user: "balanced like how the original mod developers intended", "extreme stats can go
+extreme"). A material with tools in its own mod takes their stats: uses and mining speed 1:1, hardness = 3 + damage bonus, magic = 6 x
+enchantability, the mining level as its tier. That is Tetra's own scale: iron 250 / 6 / 2 -> 250 / 6 / 5. There is no upper cap; a tool that never
+breaks in its mod gets 100,000 uses. Nuclear Tech gives whole attack values, so its hardness lies between its pickaxe's and its sword's.
+From R4 up no material is weaker than its rank's bands above, however weak its own tools are (knightmetal 512 uses, fiery 1024). Materials
+without tools of their own keep the bands, or for Nuclear Tech's late metals sit between their neighbours. Several mods with the same metal: a
+value between theirs. The bands describe the rank, not a limit; "was / now" figures further down show the balance before this change.
+`maxed_forge_hammer` is never used for a tier or a requirement.
 
 **What each number really does** (read from Tetra's module files, `data/tetra/modules`), so a better material is better everywhere:
 
@@ -575,7 +581,7 @@ The pack's rows, cheapest first (uses / hardness / efficiency):
 | material | category | rank | numbers | effect | cheapest route |
 |---|---|---|---|---|---|
 | zinc | metal | R1 | 200 / 4.8 / 6.4 |  | Create zinc ore (8 tries of 12, y -63..70) or II zinc ore (2 veins of 10), furnace; a soft, brittle metal, below tin |
-| tin | metal | R1 | 220 / 5 / 6 |  | TF tin ore (8 veins of 8, y 20-55) or ElectriCraft's (8 of 8), furnace; soft like lead but light; TF gave it tools |
+| tin | metal | R1 | 200 / 4 / 4.5 |  | TF tin ore (8 veins of 8, y 20-55) or ElectriCraft's (8 of 8), furnace; soft like lead but light; TF gave it tools |
 | crude steel | metal | R1 (bottom) | 220 / 5 / 5 |  | Ender IO Endergy alloy smelter, 1 gravel + 1 clay ball + 1 cobblestone -> 1 (no iron in it); a metal made of rubble, so stone-like |
 | aluminum | metal | R1 | 240 / 4.8 / 8 |  | ElectriCraft aluminum ore (10 veins of 8, y 60-128, stone pick) or IE bauxite (8 of 4, y 40-85), furnace; light metal: low density, fast |
 | gunmetal | metal | R1 | 320 / 5.3 / 6 |  | Point Blank, 1 iron + 1 copper crafted into a mesh, furnace; or 1 copper + 1 aluminium on an NTM anvil |
@@ -609,33 +615,33 @@ The pack's rows, cheapest first (uses / hardness / efficiency):
 | lumium | metal | R2 (top) | 700 / 5.6 / 9 |  | 3 tin + 1 silver + 4 glowstone dust -> 4: Ender IO alloy smelter in one step, or TF dust crafting with a bucket of energized glowstone + plain furnace, or the smeltery |
 | vibrant alloy | metal | R2 (top) | 760 / 5.6 / 9 |  | Ender IO alloy smelter, energetic alloy + ender pearl |
 | vivid alloy | metal | R2 (top) | 780 / 5.6 / 9.2 |  | Ender IO Endergy alloy smelter, energetic silver + ender pearl |
-| cdalloy | metal | R2 (top) | 780 / 5.9 / 7.6 |  | NTM crucible, 8 steel + 1 cadmium -> 9; cadmium from ReactorCraft ore (3 veins of 9), smelted |
+| cdalloy | metal | R2 (top) | 1000 / 6 / 8 |  | NTM crucible, 8 steel + 1 cadmium -> 9; cadmium from ReactorCraft ore (3 veins of 9), smelted |
 | astral starmetal | metal | R2 (top) | 800 / 6 / 8.6 | stabilizing=20 | Astral Sorcery, an iron ore block under a focused starlight beam (a shrine's collector crystal + a Linking Tool) becomes starmetal ore; diamond pick, furnace 1:1; magic -> stabilizing |
-| dura steel | metal | R2 (top) | 820 / 6 / 8.4 |  | NTM crucible, 5 steel + 3 tungsten + 1 cobalt -> 9 (needs a steel anvil); NTM's high-speed steel |
-| `lotr:orcsteel` | metal | R3 (low) | 850 / 5.9 / 7 |  | LOTR morgul iron ore (20 veins of 8 in Mordor and Angmar), smelted in an Orc Forge; its own 400 uses / 6 / 2.5 |
-| ironwood | metal | R3 (low) | 900 / 6 / 7.8 |  | Twilight Forest, 1 liveroot + 1 iron ingot + 1 gold nugget -> 1 raw ironwood, smelted -> 2 ingots; only the portal as a gate; TF's own 512 uses, enchantability 25 |
-| steeleaf | metal | R3 | 900 / 6.4 / 9.6 | prosperous=1 | Twilight Forest chests (large hollow hill 1-4, labyrinth, dark tower), no boss needed for the first; renewable with Twilight Delight's ironwood leaves (4%); light and springy; TF's steeleaf pickaxe has Fortune II, the sword Looting II -> prosperous |
-| `lotr:uruksteel` | metal | R3 (low) | 900 / 6.2 / 7.2 |  | LOTR, iron ingot + coal in an Orc Forge; its own 550 uses / 6 / 3 / 5: hard and heavy |
-| `lotr:bluedwarfsteel` | metal | R3 (low) | 920 / 6.1 / 7.8 |  | LOTR, iron ingot + blue rock in a Dwarven Forge; its own 650 uses / 7 / 3 / 12 |
-| `lotr:galvorn` | metal | R3 (low) | 920 / 6.2 / 8 |  | LOTR, iron ingot + quendite crystal in a Dwarven Forge; its own 600 uses / 7 / 3 / 15 |
+| dura steel | metal | R2 (top) | 1100 / 6.2 / 9 |  | NTM crucible, 5 steel + 3 tungsten + 1 cobalt -> 9 (needs a steel anvil); NTM's high-speed steel |
+| `lotr:orcsteel` | metal | R3 (low) | 400 / 5.5 / 6 |  | LOTR morgul iron ore (20 veins of 8 in Mordor and Angmar), smelted in an Orc Forge; its own 400 uses / 6 / 2.5 |
+| ironwood | metal | R3 (low) | 512 / 5 / 6.5 |  | Twilight Forest, 1 liveroot + 1 iron ingot + 1 gold nugget -> 1 raw ironwood, smelted -> 2 ingots; only the portal as a gate; TF's own 512 uses, enchantability 25 |
+| steeleaf | metal | R3 | 131 / 6 / 8 | prosperous=1 | Twilight Forest chests (large hollow hill 1-4, labyrinth, dark tower), no boss needed for the first; renewable with Twilight Delight's ironwood leaves (4%); light and springy; TF's steeleaf pickaxe has Fortune II, the sword Looting II -> prosperous |
+| `lotr:uruksteel` | metal | R3 (low) | 550 / 6 / 6 |  | LOTR, iron ingot + coal in an Orc Forge; its own 550 uses / 6 / 3 / 5: hard and heavy |
+| `lotr:bluedwarfsteel` | metal | R3 (low) | 650 / 6 / 7 |  | LOTR, iron ingot + blue rock in a Dwarven Forge; its own 650 uses / 7 / 3 / 12 |
+| `lotr:galvorn` | metal | R3 (low) | 600 / 6 / 7 |  | LOTR, iron ingot + quendite crystal in a Dwarven Forge; its own 600 uses / 7 / 3 / 15 |
 | soularium | metal | R3 (low) | 950 / 6.2 / 7.6 |  | Ender IO alloy smelter, 1 gold + 1 soul sand (Nether) -> 1 |
-| `lotr:dwarfsteel` | metal | R3 (low) | 950 / 6.1 / 7.8 |  | LOTR, iron ingot + coal in a Dwarven Forge (Middle-earth); its own 700 uses / 7 / 3 |
-| `lotr:elfsteel` | metal | R3 (low) | 950 / 6 / 8.4 |  | LOTR, iron ingot + coal in an Elven Forge; its own 700 uses / 8 / 3 / 15: light and quick |
-| electrum flux | metal | R3 | 1000 / 6.2 / 10.5 | energized=1 | Redstone Arsenal, electrum dust + 200 mB destabilized redstone (TE transposer), then the induction smelter with pyrotheum; the metal of its flux tools (160,000 RF each) -> energized; soft and precious |
+| `lotr:dwarfsteel` | metal | R3 (low) | 700 / 6 / 7 |  | LOTR, iron ingot + coal in a Dwarven Forge (Middle-earth); its own 700 uses / 7 / 3 |
+| `lotr:elfsteel` | metal | R3 (low) | 700 / 6 / 8 |  | LOTR, iron ingot + coal in an Elven Forge; its own 700 uses / 8 / 3 / 15: light and quick |
+| electrum flux | metal | R3 | 800 / 5 / 8 | energized=1 | Redstone Arsenal, electrum dust + 200 mB destabilized redstone (TE transposer), then the induction smelter with pyrotheum; the metal of its flux tools (160,000 RF each) -> energized; soft and precious |
 | weaponsteel | metal | R3 | 1300 / 6.8 / 8.4 | criticalStrike=10/1.5 | NTM rotary furnace, 1 steel + 2 flux + 100 mB coker gas (a coker unit first); made for weapons -> criticalStrike |
 | crystalline alloy | metal | R3 | 1400 / 6.6 / 9.6 |  | Ender IO Endergy alloy smelter, 1 gold + 1 pulsating powder -> 1; the powder is a ground pulsating crystal: 1 diamond + 8 pulsating iron nuggets |
-| end steel | metal | R3 (low) | 1400 / 6.7 / 9.8 | energized=1 | Ender IO alloy smelter, dark steel + obsidian + end stone; no End trip: end stone is cast in Tinkers from obsidian + 1/5 molten ender pearl; Ender IO's own 2000 uses / 12 / 5 / 30; its energy upgrade pays the wear -> energized |
+| end steel | metal | R3 (low) | 2000 / 8 / 12 | energized=1 | Ender IO alloy smelter, dark steel + obsidian + end stone; no End trip: end stone is cast in Tinkers from obsidian + 1/5 molten ender pearl; Ender IO's own 2000 uses / 12 / 5 / 30; its energy upgrade pays the wear -> energized |
 | duraluminium | metal | R3 (top) | 1400 / 6.4 / 10 |  | Immersive Intelligence, IE arc furnace, 6 aluminium + copper + zinc + iron + silicon -> 6; the silicon is the long part; light and springy |
 | ferrouranium | metal | R3 (top) | 1500 / 7 / 7.6 | armorPenetration=15 | NTM crucible, 2 steel + 1 uranium-238 -> 3 (gas centrifuges or a SILEX); depleted uranium -> armorPenetration; the alloy itself is not radioactive |
-| meteorite forged | metal | R3 (top) | 1550 / 6.9 / 8.4 |  | NTM, 2 hot meteorite ingots on a tier 3 (desh) anvil; the metal of its meteorite swords |
+| meteorite forged | metal | R3 (top) | 100000 / 9 / 10 |  | NTM, 2 hot meteorite ingots on a tier 3 (desh) anvil; the metal of its meteorite swords |
 | nethersteel | metal | R3 (top) | 1600 / 7 / 9.2 |  | Create Big Cannons, superheated mixing (blaze cakes), 1 netherite scrap + 4 steel -> 8, or + 8 cast iron -> 8 |
-| `aether:enchantedgravitite` | metal | R3 (top) | 1600 / 6.9 / 9.4 |  | the Aether, 1 gravitite ore (6 veins of 4, y 0-31, iron pick) + 3 ambrosium shards in the Altar; no boss, no second dimension; it floats -> low density; the Aether's own diamond tier |
-| desh | metal | R3 | 1600 / 6.4 / 7 |  | NTM, rare earth ore shredded, then a chemical plant with light oil + mercury; or vault loot; the worker's alloy: its own tools never break but are slow -> top durability, low speed |
+| `aether:enchantedgravitite` | metal | R3 (top) | 1561 / 6 / 8 |  | the Aether, 1 gravitite ore (6 veins of 4, y 0-31, iron pick) + 3 ambrosium shards in the Altar; no boss, no second dimension; it floats -> low density; the Aether's own diamond tier |
+| desh | metal | R3 | 100000 / 9 / 7.5 |  | NTM, rare earth ore shredded, then a chemical plant with light oil + mercury; or vault loot; the worker's alloy: its own tools never break but are slow -> top durability, low speed |
 | tcalloy | metal | R3 (top) | 1600 / 6.8 / 9 |  | NTM, 8 steel + 1 technetium -> 9; technetium from reprocessed ZIRNOX reactor fuel |
 | `atum:linen_cloth` | fabric | R3 (low) | 520 / 1.1 / - |  | Atum 2, 1 flax spun into 3 thread -> 1 cloth |
-| `candycraftmod:honeycomb` | gem | R3 (low) | 850 / 5.7 / 7.8 |  | CandyCraft Sugar Factory, 1 honey block (9 shards of a very common ore) -> 1; its own tools 3 / 400 / 7 / 2 / 18 |
-| `aether:zanitegemstone` | gem | R3 (low) | 1000 / 5.8 / 8.4 | stonebound=1 | the Aether, zanite ore (15 veins of 8, y 0-63, stone pick); its own iron tier; its tools "grow stronger" (dig faster) as they wear -> stonebound |
-| `candycraftmod:pez` | gem | R3 | 1250 / 6.4 / 8.6 |  | CandyCraft PEZ ore (2 veins of 8, y 5-16, diamond pick), smelted in its Sugar Furnace; its own tools 4 / 1034 / 7.6 / 3.4 / 3 |
+| `candycraftmod:honeycomb` | gem | R3 (low) | 400 / 5 / 7 |  | CandyCraft Sugar Factory, 1 honey block (9 shards of a very common ore) -> 1; its own tools 3 / 400 / 7 / 2 / 18 |
+| `aether:zanitegemstone` | gem | R3 (low) | 250 / 5 / 6 | stonebound=1 | the Aether, zanite ore (15 veins of 8, y 0-63, stone pick); its own iron tier; its tools "grow stronger" (dig faster) as they wear -> stonebound |
+| `candycraftmod:pez` | gem | R3 | 1034 / 6.4 / 7.6 |  | CandyCraft PEZ ore (2 veins of 8, y 5-16, diamond pick), smelted in its Sugar Furnace; its own tools 4 / 1034 / 7.6 / 3.4 / 3 |
 | crystal flux | gem | R3 | 1650 / 6.2 / 8.6 | energized=1 | Redstone Arsenal, 1 diamond + 200 mB destabilized redstone in a TE transposer; a diamond that holds flux -> energized |
 | gelid | gem | R3 (top) | 1850 / 6.6 / 9.2 | frostbite=1 | Redstone Armory, 1 flux crystal + 1000 mB cryotheum in a TE transposer; needs a Legacy Connector newer than 0.5.8-nightly.510; filled with cryotheum -> frostbite |
 | `twilightforest:naga_scale` | scale | R3 (2) | 600 / 4.6 / - |  | Twilight Forest, the Naga (first boss, no gate) drops 6-11; Twilight Delight's cutting board gives more from its meat and trophy |
@@ -643,9 +649,9 @@ The pack's rows, cheapest first (uses / hardness / efficiency):
 | `mynethersdelight:hoglin_hide` | skin | R3 (low) | 360 / 3.5 / - |  | My Nether's Delight, 35% from a hoglin killed with a knife |
 | `twilightforest:arctic_fur` | skin | R3 (top) (2) | 520 / 3.9 / - |  | Twilight Forest yetis and winter wolves, 0-2 each, in the snowy forest (behind the Lich) |
 | `quark:ravager_hide` | skin | R3 | 750 / 4.2 / - |  | Quark, 1 per ravager (raids) |
-| khnumite | stone | R3 by place, stone by nature | 260 / 4.4 / 4.6 |  | Atum 2, dug as an item from khnumite blocks (4 tries of 5, y 0-20) with a shovel, no smelting; its own 160 uses / 3.6 / 1.1, below stone's speed |
+| khnumite | stone | R3 by place, stone by nature | 160 / 4.1 / 3.6 |  | Atum 2, dug as an item from khnumite blocks (4 tries of 5, y 0-20) with a shovel, no smelting; its own 160 uses / 3.6 / 1.1, below stone's speed |
 | `aether:icestone` | stone | R3 | 260 / 4.4 / 4.8 | frostbite=1 | the Aether, icestone (10 veins of 10, stone pick); it freezes water and lava beside it -> frostbite |
-| `aether:holystone` | stone | R3 | 300 / 4.6 / 5 |  | the Aether's common rock; mined blocks are its second subtype (holystone1), crafting gives the first |
+| `aether:holystone` | stone | R3 | 131 / 4 / 4 |  | the Aether's common rock; mined blocks are its second subtype (holystone1), crafting gives the first |
 | `atum:palm_planks` | wood | R3 | 74 / 2.9 / 2.2 |  | Atum 2 palms; light and flexible |
 | `atum:deadwood_planks` | wood | R3 | 88 / 3.4 / 2.3 |  | Atum 2 deadwood; dry and stiff |
 | `twilightforest:canopy_planks` | wood | R3 | 90 / 3.3 / 2.4 |  | Twilight Forest canopy trees; on Tetra's oak scale |
@@ -657,36 +663,37 @@ The pack's rows, cheapest first (uses / hardness / efficiency):
 | `twilightforest:time_planks` | wood | R3 (top) | 210 / 4.4 / 4.4 |  | Twilight Forest tree of time, one of its rare magic trees |
 | `twilightforest:trans_planks` | wood | R3 (top) | 210 / 4.4 / 4.4 |  | Twilight Forest tree of transformation, one of its rare magic trees |
 | `twilightforest:mine_planks` | wood | R3 (top) | 230 / 4.7 / 5 |  | Twilight Forest miner's tree, one of its rare magic trees; the hardest of the four |
-| bismuth | metal | R4 | 1700 / 7 / 11 | vampiric=1 | NTM, 9 nuggets from reprocessed reactor waste (SILEX, PUREX); soft and precious; its own tools drain life -> vampiric |
-| endium | metal | R4 (low) | 1800 / 7 / 11 |  | Gany's End endium ore in End stone (15 veins of 7, y 20-119), furnace; Hardcore Ender Expansion's endium ingot shares the material (End too); its own tools are fast (12) but brittle |
+| bismuth | metal | R4 | 100000 / 19 / 50 | vampiric=1 | NTM, 9 nuggets from reprocessed reactor waste (SILEX, PUREX); soft and precious; its own tools drain life -> vampiric |
+| endium | metal | R4 (low) | 1800 / 7 / 12 |  | Gany's End endium ore in End stone (15 veins of 7, y 20-119), furnace; Hardcore Ender Expansion's endium ingot shares the material (End too); its own tools are fast (12) but brittle |
 | bismuth bronze | metal | R4 (low) | 1800 / 7 / 9.6 |  | NTM crucible, 8 copper + 1 bismuth + flux -> 9; bismuth is the gate |
 | arsenic bronze | metal | R4 (low) | 1800 / 7.2 / 9.6 |  | NTM crucible, 8 copper + 1 arsenic + flux -> 9; arsenic from oily scrap + high-performance solvent in the ore acidizer |
 | tungsten carbide | metal | R4 (low) | 1800 / 7.8 / 11 |  | NTM pyrolysis oven, tungsten dust + 2000 mB syngas (the oven needs a bismoid circuit); the classic cutting-tool material: hard, fast, stiff |
 | knightmetal | metal | R4 (low) | 2000 / 7.6 / 9.8 | armorPenetration=15 | Twilight Forest goblin knight stronghold (behind the Naga and the Lich): 9 armor shards from its goblins and helmet crabs, smelted -> 1; no Minoshroom and no Knight Phantoms needed; TF's knightmetal hits armored targets harder -> armorPenetration |
 | melodic alloy | metal | R4 | 2000 / 7.3 / 10.2 |  | Ender IO Endergy alloy smelter, 1 end steel + 1 popped chorus fruit (the outer End) -> 1 |
 | saturnite | metal | R4 | 2100 / 7.6 / 10 |  | NTM rotary furnace, 4 high-speed steel dust + 1 copper dust + 250 mB reformate gas -> 2 (late oil chain) |
-| magnetized tungsten | metal | R4 (top) | 2400 / 8 / 10.4 |  | NTM blast furnace, 1 tungsten block + 1 schrabidium ingot -> 9 |
-| `hbm:ingot_starmetal` | metal | R4 (top) | 2500 / 8 / 11 | stun=10/2 | NTM blast furnace, 1 saturnite + 1 meteorite ingot; or rare meteorite loot; NTM's own 3000 uses / speed 20 / enchantability 100, its tools stun -> stun. Not Astral Sorcery's starmetal |
+| magnetized tungsten | metal | R4 (top) | 4500 / 12 / 16 |  | NTM blast furnace, 1 tungsten block + 1 schrabidium ingot -> 9 |
+| `hbm:ingot_starmetal` | metal | R4 (top) | 3000 / 16 / 20 | stun=10/2 | NTM blast furnace, 1 saturnite + 1 meteorite ingot; or rare meteorite loot; NTM's own 3000 uses / speed 20 / enchantability 100, its tools stun -> stun. Not Astral Sorcery's starmetal |
 | `ends_delight:dragon_tooth` | bone | R4 | 1900 / 7.4 / 9 |  | End's Delight, 3-6 per Ender Dragon; its own tier 1561 uses / 8 / 3.5 |
-| volcanic | gem | R4 (low) | 1900 / 7 / 10 |  | NTM volcanic gem, from diamond ore touched by volcanic lava (a fissure bomb or a volcano missile); its own tools are netherite level |
+| volcanic | gem | R4 (low) | 100000 / 19 / 50 |  | NTM volcanic gem, from diamond ore touched by volcanic lava (a fissure bomb or a volcano missile); its own tools are netherite level |
 | alexandrite | gem | R4 | 2000 / 7.2 / 9.8 | stabilizing=20 | NTM alexandrite ore, 1 vein of 3 in 100 chunks (y 10-14, iron pick); the prestige gem -> magic |
 | rad | gem | R4 (top) | 2200 / 7.4 / 10 | irradiated=2 | NTM radioactive gem, diamond ore touched by rad lava (after one nuke), or an exposure chamber (1 diamond + 1 muon) |
 | `quark:dragon_scale` | scale | R4 (top) (4) | 2200 / 5.6 / - |  | Quark, 1 per Ender Dragon from the second one on |
 | `twilightforest:alpha_fur` | skin | R4 (3) | 1400 / 4.5 / - | frostbite=1 | Twilight Forest, 6 per Alpha Yeti (behind the Naga and the Lich); its armor chills attackers -> frostbite |
 | `irons_spellbooks:dragonskin` | skin | R4 (3) | 1800 / 4.8 / - |  | Iron's Spells, 6-10 per Ender Dragon |
-| schrabidate | metal | R5 (low) | 3000 / 9 / 11.8 | irradiated=1 | NTM chemical plant, iron dust + schrabidic acid (about 1/8 schrabidium each, and a first charged pellet from a fusion reactor); radioactive -> irradiated |
+| schrabidate | metal | R5 (low) | 4000 / 20 / 25 | irradiated=1 | NTM chemical plant, iron dust + schrabidic acid (about 1/8 schrabidium each, and a first charged pellet from a fusion reactor); radioactive -> irradiated |
 | fiery | metal | R5 (low) | 3050 / 9.1 / 12 |  | Twilight Forest, 1 iron ingot + 1 fiery blood (the Hydra, 7-10 a kill, behind the Naga, the Lich and the labyrinth's meef stroganoff) or 1 fiery tears (the Ur-Ghast's chest, 2-10); TF's own 1024 uses, harvest 4 |
 | pyrium | metal | R5 | 3400 / 9.4 / 12.5 |  | Iron's Spells, exactly 1 per vault of the Nether citadel; each vault takes a Decrepit Key, which only the fire boss Tyros drops (1 per kill) |
-| chainsteel | metal | R5 | 3600 / 9.4 / 11.5 |  | NTM, steel folded on a tier 3 (desh) anvil ten times over: 1024 steel + 1024 coal dust an ingot |
-| stellar alloy | metal | R5 (top) | 3700 / 9.6 / 13.5 | energized=2 | Ender IO Endergy alloy smelter, 1 nether star (the Wither) + 1 melodic alloy + 4 clay balls -> 2; Ender IO's last alloy, its own tools 5000 uses / 16 / 11; its energy upgrade pays the wear -> energized |
-| osmiridium | metal | R5 | 3700 / 9.6 / 13 |  | NTM, ore acidizer with 1000 mB schrabidic acid; or gold -> bismuth -> osmiridium with the Book of Lemegeton (2 schrabidium, 2 euphemium nuggets); the densest metal |
-| schrabidium | metal | R5 | 3700 / 9.8 / 14 | irradiated=2 | NTM, uranium ore turned into schrabidium ore by a nuclear blast (1 in 250) or by touching rad lava (20%, after one nuke), diamond pick, furnace; or an exposure chamber; its own 10,000 uses / speed 50 / enchantability 200, its tools irradiate -> irradiated |
-| combine steel | metal | R5 (top) | 3900 / 9.6 / 14 | vampiric=1 | NTM crucible, 2/3 magnetized tungsten + 1/3 Watz mud (a Watz reactor); its own 8500 uses / speed 40, its sword drains life -> vampiric |
-| dineutronium | metal | R5 (top) | 4000 / 10 / 13.5 |  | NTM, iron raised step by step with the Book of Lemegeton (2 schrabidium ingots, 2 euphemium nuggets, enchanted books); or an exposure chamber; matter of neutron density |
-| `pastel:pure_bloodstone` | gem | R5 | 3900 / 10.4 / 12.5 |  | Pastel pure bloodstone, grown in its late crystal machine; its own tools 10,000 uses / 11.5 / 7 / 1; hidden until its advancement, as every Pastel material |
-| euphemium | metal | R6 | 5500 / 12 / 15 | stabilizing=40 | NTM, 9 schrabidium ingots an ingot in the SOL blaster (a solinium core a shot), or reprocessed HES-326 fuel |
-| `thaumictinkerer:ichorium` | metal | R6 | 6000 / 12.5 / 15.5 | unbreaking=1 | Thaumic Tinkerer KAMI, 1 thaumium + 1 diamond + 3 ichor + 100 of each primal vis; 8 ichor = 1 nether star + a Nether and an End shard + 128 essentia, after nearly every Thaumcraft research; its own tools never break -> unbreaking |
-| electronium | metal | R6 | 6300 / 13.5 / 16.8 |  | NTM's last metal, 2 dineutronium + 2 charged pellets with the Book of Boxcars (8 pages + a balefire egg; the first pellet needs a fusion reactor) |
+| chainsteel | metal | R5 | 8000 / 22 / 14 |  | NTM, steel folded on a tier 3 (desh) anvil ten times over: 1024 steel + 1024 coal dust an ingot |
+| stellar alloy | metal | R5 (top) | 5000 / 14 / 16 | energized=2 | Ender IO Endergy alloy smelter, 1 nether star (the Wither) + 1 melodic alloy + 4 clay balls -> 2; Ender IO's last alloy, its own tools 5000 uses / 16 / 11; its energy upgrade pays the wear -> energized |
+| osmiridium | metal | R5 | 9000 / 20 / 30 |  | NTM, ore acidizer with 1000 mB schrabidic acid; or gold -> bismuth -> osmiridium with the Book of Lemegeton (2 schrabidium, 2 euphemium nuggets); the densest metal |
+| schrabidium | metal | R5 | 10000 / 47 / 50 | irradiated=2 | NTM, uranium ore turned into schrabidium ore by a nuclear blast (1 in 250) or by touching rad lava (20%, after one nuke), diamond pick, furnace; or an exposure chamber; its own 10,000 uses / speed 50 / enchantability 200, its tools irradiate -> irradiated |
+| combine steel | metal | R5 (top) | 8500 / 22 / 40 | vampiric=1 | NTM crucible, 2/3 magnetized tungsten + 1/3 Watz mud (a Watz reactor); its own 8500 uses / speed 40, its sword drains life -> vampiric |
+| dineutronium | metal | R5 (top) | 100000 / 24 / 100 |  | NTM, iron raised step by step with the Book of Lemegeton (2 schrabidium ingots, 2 euphemium nuggets, enchanted books); or an exposure chamber; matter of neutron density |
+| `pastel:pure_bloodstone` | gem | R5 | 10000 / 10.4 / 12.5 |  | Pastel pure bloodstone, grown in its late crystal machine; its own tools 10,000 uses / 11.5 / 7 / 1; hidden until its advancement, as every Pastel material |
+| euphemium | metal | R6 | 40000 / 50 / 60 | stabilizing=40 | NTM, 9 schrabidium ingots an ingot in the SOL blaster (a solinium core a shot), or reprocessed HES-326 fuel |
+| `thaumictinkerer:ichorium` | metal | R6 | 100000 / 13 / 15.5 | unbreaking=1 | Thaumic Tinkerer KAMI, 1 thaumium + 1 diamond + 3 ichor + 100 of each primal vis; 8 ichor = 1 nether star + a Nether and an End shard + 128 essentia, after nearly every Thaumcraft research; its own tools never break -> unbreaking |
+| electronium | metal | R6 | 100000 / 60 / 100 |  | NTM's last metal, 2 dineutronium + 2 charged pellets with the Book of Boxcars (8 pages + a balefire egg; the first pellet needs a fusion reactor) |
+| `chromaticraft:chromastone` | metal | R6 | 6500 / 14 / 27 | regenerating=1;prosperous=3 | all seven of ChromatiCraft's other alloys and an experience gem in liquid chroma |
 
 Left without a row: redstone alloy, construction alloy, crystalline pink slime, Create Encased chorium, cast iron, silicon, CBC Neo Warfare
 carbon steel (no recipe), NTM's isotopes, fuels and plastics, Pastel's bismuth crystal (route not priced), the Thaumcraft add-ons' wand

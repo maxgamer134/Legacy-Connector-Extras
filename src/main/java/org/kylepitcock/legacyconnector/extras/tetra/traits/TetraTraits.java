@@ -16,6 +16,8 @@ import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
+import net.minecraft.resources.ResourceKey;
+import net.minecraft.world.item.enchantment.Enchantment;
 import net.minecraft.world.item.enchantment.Enchantments;
 import net.neoforged.fml.loading.FMLEnvironment;
 import net.neoforged.neoforge.common.NeoForge;
@@ -40,7 +42,7 @@ import org.slf4j.LoggerFactory;
  * <li>Stonebound and Jagged (Tinkers' material traits, Tinkers' own formula): a bonus of 2 ln(damage taken / 72 + 1) per level;
  * Stonebound adds it to mining speed and takes it from attack damage, Jagged the other way round.</li>
  * <li>Regenerating: while held and not swinging, a quarter of the ticks repair one point per level.</li>
- * <li>Prosperous: Fortune of its level (at most III) for blocks it breaks.</li>
+ * <li>Prosperous: Fortune and Looting of its level (at most V), as the mods that give it do (Chromastone, steeleaf).</li>
  * </ul>
  * Tetra's classes are reached by name: this class loads with or without Tetra. All listeners are plain NeoForge events.
  */
@@ -167,10 +169,16 @@ public final class TetraTraits {
     }
 
     private static void enchantmentLevel(GetEnchantmentLevelEvent event) {
-        if (!modular(event.getStack()) || !event.isTargetting(Enchantments.FORTUNE)) return;
-        int lv = Math.min(3, level(event.getStack(), OwnEffects.PROSPEROUS));
+        boolean fortune = event.isTargetting(Enchantments.FORTUNE), looting = event.isTargetting(Enchantments.LOOTING);
+        if (!fortune && !looting || !modular(event.getStack())) return;
+        int lv = Math.min(5, level(event.getStack(), OwnEffects.PROSPEROUS));
         if (lv <= 0) return;
-        event.getHolder(Enchantments.FORTUNE).ifPresent(h -> {
+        if (fortune) raise(event, Enchantments.FORTUNE, lv);
+        if (looting) raise(event, Enchantments.LOOTING, lv);
+    }
+
+    private static void raise(GetEnchantmentLevelEvent event, ResourceKey<Enchantment> enchantment, int lv) {
+        event.getHolder(enchantment).ifPresent(h -> {
             if (event.getEnchantments().getLevel(h) < lv) event.getEnchantments().set(h, lv);
         });
     }

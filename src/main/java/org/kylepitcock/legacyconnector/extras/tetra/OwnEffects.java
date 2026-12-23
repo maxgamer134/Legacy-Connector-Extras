@@ -35,7 +35,7 @@ public final class OwnEffects {
             {JAGGED, "Jagged", "Hits harder but mines slower the more worn it is"},
             {STONEBOUND, "Stonebound", "Mines faster but hits softer the more worn it is"},
             {REGENERATING, "Regenerating", "Repairs itself while held"},
-            {PROSPEROUS, "Prosperous", "Fortune for the blocks it breaks"},
+            {PROSPEROUS, "Prosperous", "Fortune for the blocks it breaks and Looting for the mobs it kills"},
             {ENERGIZED, "Energized", "Holds Forge Energy and spends it instead of durability while charged"}};
 
     private OwnEffects() {}

@@ -14,7 +14,7 @@ import org.kylepitcock.legacyconnector.api.LegacyApi;
  *
  * <ul>
  * <li>ChromatiCraft, Chromastone: its handler for held Tinkers tools repairs a Chromastone tool while held and not mining (one point per
- * Chromastone part, a quarter of the ticks) and gives it maxed Lapis (Fortune III). Here: Regenerating per part and Prosperous 3.</li>
+ * Chromastone part, a quarter of the ticks) and gives it maxed Lapis (Fortune V and Looting V). Here: Regenerating per part and Prosperous 3.</li>
  * </ul>
  */
 final class SourceSpecials {
