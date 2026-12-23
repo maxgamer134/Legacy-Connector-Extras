@@ -3,8 +3,10 @@ package org.kylepitcock.legacyconnector.extras.tetra;
 import com.google.gson.JsonArray;
 import com.google.gson.JsonObject;
 import java.util.ArrayList;
+import java.util.HashMap;
 import java.util.List;
 import java.util.Locale;
+import java.util.Map;
 import java.util.regex.Pattern;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.world.item.Item;
@@ -55,6 +57,7 @@ public final class TetraMaterialsFeature implements ExtrasFeature {
     /** The metals and gems of the pack that get a material (Tetra's existing ones left out). */
     static List<Entry> collect(TetraPack.Existing existing) {
         List<Entry> out = new ArrayList<>();
+        Map<String, Entry> byRow = new HashMap<>();
         // with Legacy Connector's API 0.4 also the legacy ore dictionary's ingots and gems and Tinkers' Construct 1.7.10's materials
         for (Metal m : MetalCatalog.collect(true).values()) {
             if (existing.keys().contains(m.name)) continue;
@@ -68,7 +71,12 @@ public final class TetraMaterialsFeature implements ExtrasFeature {
             if (category == null) continue;
             if (tuned != null && (tuned.equals("metal") || tuned.equals("gem") || tuned.equals("stone"))) category = tuned; // the hand-reviewed category wins
             m.items.removeIf(i -> existing.items().contains(BuiltInRegistries.ITEM.getKey(i).toString()));
-            if (!m.items.isEmpty()) out.add(new Entry(m, category));
+            if (m.items.isEmpty()) continue;
+            Entry entry = new Entry(m, category);
+            // one metal spelled two ways in one row (aluminum, aluminium) is one material holding the items of both
+            Entry same = tuned == null ? null : byRow.putIfAbsent(TetraStatsTable.firstKey(m.name), entry);
+            if (same != null) same.m().items.addAll(m.items);
+            else out.add(entry);
         }
         return out;
     }

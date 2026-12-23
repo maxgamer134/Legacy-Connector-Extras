@@ -123,4 +123,24 @@ class TetraTablesTest {
         assertEquals("tetra:items/module/x", now.getAsJsonObject().get("location").getAsString());
         assertEquals("static", old.getAsJsonObject().get("type").getAsString(), "the input is left as it is");
     }
+
+    /** Two spellings of one metal in one row are one material, named by the first. */
+    @Test
+    void spellingsOfOneRowShareAKey() {
+        assertEquals("aluminum", TetraStatsTable.firstKey("aluminium"));
+        assertEquals("aluminum", TetraStatsTable.firstKey("aluminum"));
+        assertEquals("no_such_metal", TetraStatsTable.firstKey("no_such_metal"));
+    }
+
+    /** A gem's socket follows the tier of its finished material. */
+    @Test
+    void socketsFollowTheTunedTier() {
+        com.google.gson.JsonObject o = new com.google.gson.JsonObject();
+        o.addProperty("toolLevel", "minecraft:diamond");
+        assertTrue(TetraTuning.highTier(o));
+        o.addProperty("toolLevel", "minecraft:iron");
+        assertFalse(TetraTuning.highTier(o));
+        o.addProperty("toolLevel", 0);
+        assertFalse(TetraTuning.highTier(o));
+    }
 }

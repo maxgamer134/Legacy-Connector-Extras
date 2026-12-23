@@ -116,7 +116,7 @@ public final class TetraPack {
                 // a socket of the gem too, as Tetra has for its own gems (socket_diamond, socket_emerald)
                 String hex = String.format(Locale.ROOT, "%06x", MetalCatalog.color(e.m()) & 0xFFFFFF);
                 put(pack, "data/tetra/materials/socket/" + e.m().name + ".json",
-                        GSON.toJson(TetraTuning.socket(o, e.m().name, hex, e.m().stats.harvestLevel() >= 3)));
+                        GSON.toJson(TetraTuning.socket(o, e.m().name, hex, TetraTuning.highTier(o))));
             }
         }
         if (all.stream().anyMatch(e -> e.category().equals("fabric"))) TetraFabricModules.patch(pack);

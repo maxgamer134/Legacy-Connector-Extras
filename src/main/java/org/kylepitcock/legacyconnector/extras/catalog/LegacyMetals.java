@@ -166,9 +166,11 @@ public final class LegacyMetals {
     /**
      * A legacy tool material repaired with one of the metal's items, or named after the metal ({@code TIN}, {@code MOD_TIN}). A repair item
      * with subtypes (Botania's mana resources) names no metal by itself, since a tool material holds only the item: those match by name.
+     * Only a metal with an item of a legacy mod matches by name: a native mod's metal may merely end alike.
      */
     static Stats toolMaterial(Metal m) {
         String letters = m.name.replace("_", "");
+        boolean legacyItem = m.items.stream().anyMatch(i -> LegacyApi.versionOfNamespace(BuiltInRegistries.ITEM.getKey(i).getNamespace()).isPresent());
         LegacyToolMaterials.Material byName = null;
         for (LegacyVersion version : VERSIONS) {
             List<LegacyToolMaterials.Material> all;
@@ -184,7 +186,7 @@ public final class LegacyMetals {
                     return stats(tm, "legacy tool material " + tm.name());
                 }
                 String n = tm.name().toLowerCase(Locale.ROOT).replaceAll("[^a-z0-9]", "");
-                if (byName == null && (n.equals(letters) || (n.endsWith(letters) && n.length() - letters.length() <= 16))) byName = tm;
+                if (byName == null && legacyItem && (n.equals(letters) || (n.endsWith(letters) && n.length() - letters.length() <= 16))) byName = tm;
             }
         }
         return byName == null ? null : stats(byName, "legacy tool material " + byName.name());

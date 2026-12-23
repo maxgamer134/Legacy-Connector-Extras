@@ -61,6 +61,12 @@ final class TetraStatsTable {
         return f == null ? null : f[1].trim();
     }
 
+    /** The first key of the row that names this material (a row may list several spellings of one metal), or the name itself without a row. */
+    static String firstKey(String name) {
+        String[] f = rows().get(name);
+        return f == null ? name : f[0].split(",")[0].trim();
+    }
+
     /**
      * The key of the entry's row: the first of its items' ids that has one (listed hides, woods, gems...), else its material name; null when
      * neither has. Ids first: a listed item's key may equal a metal row's name (Shadow World's shadow planks and Tainted Magic's shadow metal).

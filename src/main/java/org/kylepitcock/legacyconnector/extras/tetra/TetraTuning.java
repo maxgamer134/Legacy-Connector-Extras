@@ -171,6 +171,12 @@ final class TetraTuning {
         }
     }
 
+    /** Whether the finished material (its hand-tuned row applied) is of diamond tier or better: its socket is then as strong as a diamond's. */
+    static boolean highTier(JsonObject material) {
+        String level = material.has("toolLevel") ? material.get("toolLevel").getAsString() : "";
+        return level.equals("minecraft:diamond") || level.equals("minecraft:netherite");
+    }
+
     /** A gem's socket (as Tetra's socket_diamond, socket_emerald): the gem's own first effect, else extra attack damage as a diamond socket. */
     static JsonObject socket(JsonObject gem, String name, String hex, boolean high) {
         JsonObject o = new JsonObject();

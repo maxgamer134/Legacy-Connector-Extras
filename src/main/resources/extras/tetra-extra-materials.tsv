@@ -47,7 +47,7 @@ taintedmagic:crimson_stained_cloth	fabric	ritual	1	Tainted Magic: enchanted fabr
 taintedmagic:shadow_imbued_cloth	fabric	ritual	1	Tainted Magic: enchanted fabric combined with shadow metal
 thaumicbases:bloody_enchanted_fabric	fabric	ritual	1	Thaumic Bases: enchanted fabric soaked in blood
 thaumicbases:void_cloth	fabric	ritual	2	Thaumic Bases: enchanted fabric woven with void
-witchery:woven_cruor	fabric	ritual	1	Witchery: blood-woven cloth (spinning wheel)
+witchery:woven_cruor	fabric	ritual	1	Witchery: white wool blooded by a vampire's bone needle, smelted
 thaumictinkerer:ichorcloth	fabric	ritual	3	Thaumic Tinkerer: enchanted fabric soaked in ichor (Kami, endgame)
 # bones
 tconstruct:necrotic_bone	bone	drop	2	wither skeletons (Nether fortresses), a rare drop
@@ -170,7 +170,7 @@ thebetweenlands:betweenstone	stone	drop	1	Betweenlands betweenstone
 thebetweenlands:cragrock	stone	drop	1	Betweenlands cragrock
 thebetweenlands:pitstone	stone	drop	1	Betweenlands pitstone (deep layer)
 thebetweenlands:limestone	stone	drop	1	Betweenlands limestone
-lotr:tile.rock	stone	drop	1	LOTR Mordor rock
+lotr:rock,lotr:tile.rock	stone	drop	1	LOTR Mordor rock
 lotr:gondor_rock	stone	drop	1	LOTR Gondor rock
 lotr:rohan_rock	stone	drop	1	LOTR Rohan rock
 undergarden:depthrock	stone	drop	1	Undergarden depthrock
@@ -183,11 +183,11 @@ candycraftmod:chocolate_cobblestone	stone	drop	1	CandyCraft chocolate stone
 # gems whose item is not named x_gem (crystals, shards, LOTR item.x)
 undergarden:utherium_crystal	gem	drop	1	Undergarden utherium
 undergarden:regalium_crystal	gem	drop	1	Undergarden regalium
-lotr:item.ruby	gem	drop	1	LOTR ruby
-lotr:item.sapphire	gem	drop	1	LOTR sapphire
-lotr:item.topaz	gem	drop	1	LOTR topaz
-lotr:item.opal	gem	drop	1	LOTR opal
-thaumcraft:amber,thaumcraft:itemresource_amber,lotr:item.amber	gem	drop	0	amber (Thaumcraft 6 and 4, LOTR)
+lotr:ruby,lotr:item.ruby	gem	drop	1	LOTR ruby
+lotr:sapphire,lotr:item.sapphire	gem	drop	1	LOTR sapphire
+lotr:topaz,lotr:item.topaz	gem	drop	1	LOTR topaz
+lotr:opal,lotr:item.opal	gem	drop	1	LOTR opal
+thaumcraft:amber,thaumcraft:itemresource_amber,lotr:amber,lotr:item.amber	gem	drop	0	amber (Thaumcraft 6 and 4, LOTR)
 arsmagica2:blue_topaz	gem	drop	0	Ars Magica 2 blue topaz
 arsmagica2:moonstone	gem	drop	1	Ars Magica 2 moonstone (meteors)
 botania:mana_diamond	gem	machine	1	Botania mana diamond (diamond in a mana pool)
@@ -195,25 +195,25 @@ botania:dragonstone	gem	ritual	2	Botania dragonstone (elven trade)
 abyssalcraft:shadowgem	gem	craft	1	AbyssalCraft shadow gem (shadow fragments)
 thebetweenlands:valonite_shard	gem	drop	2	Betweenlands valonite
 # more hides, scales, bones, fibres and fabrics
-lotr:item.gemsbokhide	skin	drop	1	LOTR gemsbok (Harad)
-lotr:item.lionfur	skin	drop	1	LOTR lions
-lotr:item.wargfur	skin	drop	1	LOTR wargs
+lotr:gemsbokhide,lotr:item.gemsbokhide	skin	drop	1	LOTR gemsbok (Harad)
+lotr:lionfur,lotr:item.lionfur	skin	drop	1	LOTR lions
+lotr:wargfur,lotr:item.wargfur	skin	drop	1	LOTR wargs
 thebetweenlands:lurker_skin	skin	drop	1	Betweenlands lurkers
 thebetweenlands:anadia_scales	scale	drop	1	Betweenlands anadia fish
 ganysnether:silverfishscale	scale	drop	0	Gany's Nether silverfish scale
 undergarden:brute_tusk	bone	drop	1	Undergarden brutes
 thebetweenlands:slimy_bone	bone	drop	1	Betweenlands slimy bone (bone ore)
 thebetweenlands:angler_tooth	bone	drop	1	Betweenlands anglers
-lotr:item.orcbone	bone	drop	1	LOTR orcs
-lotr:item.trollbone	bone	drop	1	LOTR trolls
-lotr:item.wargbone	bone	drop	1	LOTR wargs
-lotr:item.rhinohorn	bone	drop	1	LOTR rhinos
-lotr:item.gemsbokhorn	bone	drop	1	LOTR gemsbok
-lotr:item.kinearawhorn	bone	drop	1	LOTR kine of Araw
+lotr:orcbone,lotr:item.orcbone	bone	drop	1	LOTR orcs
+lotr:trollbone,lotr:item.trollbone	bone	drop	1	LOTR trolls
+lotr:wargbone,lotr:item.wargbone	bone	drop	1	LOTR wargs
+lotr:rhinohorn,lotr:item.rhinohorn	bone	drop	1	LOTR rhinos
+lotr:gemsbokhorn,lotr:item.gemsbokhorn	bone	drop	1	LOTR gemsbok
+lotr:kinearawhorn,lotr:item.kinearawhorn	bone	drop	1	LOTR kine of Araw
 botania:mana_string	fibre	ritual	0	Botania mana string (string in a mana pool)
 farmersdelight:straw	fibre	drop	0	Farmer's Delight straw (grass cut with a knife)
 farmersdelight:canvas	fabric	craft	0	Farmer's Delight canvas (woven straw)
-witchery:golden_thread	fibre	ritual	1	Witchery golden thread (spinning wheel)
+witchery:golden_thread	fibre	ritual	1	Witchery golden thread (spinning wheel: hay bale + whiff of magic)
 # Pastel: cloaked by Pastel (Databank) until an advancement; Tetra names and stats read as gibberish until then (feature tetra_cloaks)
 pastel:topaz_shard	gem	drop	0	Pastel topaz (overworld geodes)
 pastel:citrine_shard	gem	drop	0	Pastel citrine (overworld geodes)
@@ -224,7 +224,53 @@ pastel:dragonbone_chunk	bone	drop	3	Pastel dragonbone
 # LC Test Pack (2026-12-18): the Aether (1.7.10) and Twilight Forest 1.12.2 materials whose item is not named x_gem/x_ingot
 aether:enchantedgravitite,aether:enchanted_gravitite	metal	ritual	2	the Aether: gravitite ore enchanted with ambrosium in the Altar
 aether:zanitegemstone,aether:zanite_gemstone	gem	drop	1	the Aether: zanite ore in the floating islands
-aether:holystone	stone	drop	1	the Aether's common rock
+aether:holystone,aether:holystone1,aether:holystone_1,aether:mossy_holystone	stone	drop	1	the Aether's common rock
 aether:skyrootplank,aether:skyroot_plank	wood	craft	1	the Aether's skyroot logs
 twilightforest:naga_scale	scale	drop	2	Twilight Forest: the Naga, its first boss
-twilightforest:arctic_fur	skin	drop	2	Twilight Forest: arctic foxes and yetis
+twilightforest:arctic_fur	skin	drop	2	Twilight Forest: yetis and winter wolves
+# LC Test Pack audit (2026-12-23)
+hbm:ingot_starmetal	metal	machine	3	NTM blast furnace, 1 saturnite + 1 meteorite ingot
+thaumictinkerer:ichorium	metal	ritual	3	Thaumic Tinkerer KAMI, 1 thaumium + 1 diamond + 3 ichor + 100 of each primal vis
+lotr:dwarfsteel	metal	machine	1	LOTR, iron ingot + coal in a Dwarven Forge (Middle-earth)
+lotr:bluedwarfsteel	metal	machine	1	LOTR, iron ingot + blue rock in a Dwarven Forge
+lotr:elfsteel	metal	machine	1	LOTR, iron ingot + coal in an Elven Forge
+lotr:galvorn	metal	machine	1	LOTR, iron ingot + quendite crystal in a Dwarven Forge
+lotr:uruksteel	metal	machine	1	LOTR, iron ingot + coal in an Orc Forge
+lotr:orcsteel	metal	machine	1	LOTR morgul iron ore (20 veins of 8 in Mordor and Angmar), smelted in an Orc Forge
+candycraftmod:pez	gem	drop	1	CandyCraft PEZ ore (2 veins of 8, y 5-16, diamond pick), smelted in its Sugar Furnace
+candycraftmod:honeycomb	gem	machine	1	CandyCraft Sugar Factory, 1 honey block (9 shards of a very common ore) -> 1
+pastel:pure_bloodstone	gem	ritual	2	Pastel pure bloodstone, grown in its late crystal machine
+aether:icestone	stone	drop	1	the Aether, icestone (10 veins of 10, stone pick)
+immersiveengineering:treated_wood	wood	machine	0	8 planks + a bucket of creosote (IE coke oven: 2 coal or 4 logs) -> 8
+twilightforest:twilight_oak_planks	wood	craft	1	Twilight Forest twilight oak, no gate but the portal
+twilightforest:canopy_planks	wood	craft	1	Twilight Forest canopy trees
+twilightforest:mangrove_planks	wood	craft	1	Twilight Forest mangrove, in the twilight swamp (behind the Lich)
+twilightforest:dark_planks	wood	craft	1	Twilight Forest darkwood, in the dark forest (behind the Lich)
+twilightforest:time_planks	wood	craft	1	Twilight Forest tree of time, one of its rare magic trees
+twilightforest:trans_planks	wood	craft	1	Twilight Forest tree of transformation, one of its rare magic trees
+twilightforest:mine_planks	wood	craft	1	Twilight Forest miner's tree, one of its rare magic trees
+twilightforest:sort_planks	wood	craft	1	Twilight Forest sorting tree, one of its rare magic trees
+atum:palm_planks	wood	craft	1	Atum 2 palms
+atum:deadwood_planks	wood	craft	1	Atum 2 deadwood
+autumnity:maple_planks	wood	craft	0	Autumnity maple, overworld
+atmospheric:aspen_planks	wood	craft	0	Atmospheric aspen, overworld
+atmospheric:grimwood_planks	wood	craft	0	Atmospheric grimwood, overworld
+atmospheric:kousa_planks	wood	craft	0	Atmospheric kousa, overworld
+atmospheric:laurel_planks	wood	craft	0	Atmospheric laurel, overworld
+atmospheric:morado_planks	wood	craft	0	Atmospheric morado, overworld
+atmospheric:rosewood_planks	wood	craft	0	Atmospheric rosewood, overworld
+atmospheric:yucca_planks	wood	craft	0	Atmospheric yucca, overworld
+immersiveengineering:hemp_fiber	fibre	craft	0	Immersive Engineering hemp, seeds from grass, up to 3 fibres a ripe crop
+immersiveengineering:hemp_fabric	fabric	craft	0	Immersive Engineering, 8 hemp fibre + 1 stick
+weaversparadise:silk_cloth	fabric	machine	0	Weavers Paradise, about 30 string on a spinning jenny and the clothcrafting station
+weaversparadise:cotton_cloth	fabric	machine	0	Weavers Paradise, about 24 raw cotton on a spinning jenny and the clothcrafting station
+ebwizardry:magic_silk	fabric	craft	1	Electroblob's Wizardry, 4 string + 1 magic crystal
+atum:linen_cloth	fabric	machine	0	Atum 2, 1 flax spun into 3 thread -> 1 cloth
+autumnity:snail_shell_piece	scale	drop	0	Autumnity, 1 when a baby snail grows up
+atum:wolf_pelt	skin	drop	1	Atum 2 desert wolves, 1-3 (alpha 2-6)
+mynethersdelight:hoglin_hide	skin	drop	1	My Nether's Delight, 35% from a hoglin killed with a knife
+quark:ravager_hide	skin	drop	1	Quark, 1 per ravager (raids)
+twilightforest:alpha_fur	skin	drop	3	Twilight Forest, 6 per Alpha Yeti (behind the Naga and the Lich)
+irons_spellbooks:dragonskin	skin	drop	3	Iron's Spells, 6-10 per Ender Dragon
+quark:dragon_scale	scale	drop	3	Quark, 1 per Ender Dragon from the second one on
+ends_delight:dragon_tooth	bone	drop	3	End's Delight, 3-6 per Ender Dragon

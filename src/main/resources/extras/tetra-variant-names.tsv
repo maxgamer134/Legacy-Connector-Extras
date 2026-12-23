@@ -117,6 +117,7 @@ lotr:mirk_oak_wood_planks	material	Mirk oak
 abyssalcraft:darkstone_cobble	material	Darkstone
 abyssalcraft:abystone	material	Abyssal stone
 abyssalcraft:omotholstone	material	Omothol stone
+lotr:rock	material	Mordor rock
 lotr:tile.rock	material	Mordor rock
 lotr:gondor_rock	material	Gondor rock
 lotr:rohan_rock	material	Rohan rock
@@ -125,26 +126,40 @@ artifice:marble_cobblestone	material	Marble
 candycraftmod:chocolate_cobblestone	material	Chocolate stone
 undergarden:utherium_crystal	material	Utherium
 undergarden:regalium_crystal	material	Regalium
+lotr:ruby	material	Ruby
 lotr:item.ruby	material	Ruby
+lotr:sapphire	material	Sapphire
 lotr:item.sapphire	material	Sapphire
+lotr:topaz	material	Topaz
 lotr:item.topaz	material	Topaz
+lotr:opal	material	Opal
 lotr:item.opal	material	Opal
 thaumcraft:amber	material	Amber
 thaumcraft:itemresource_amber	material	Amber
+lotr:amber	material	Amber
 lotr:item.amber	material	Amber
 botania:mana_diamond	material	Mana diamond
 abyssalcraft:shadowgem	material	Shadow gem
 thebetweenlands:valonite_shard	material	Valonite
+lotr:gemsbokhide	material	Gemsbok hide
 lotr:item.gemsbokhide	material	Gemsbok hide
+lotr:lionfur	material	Lion fur
 lotr:item.lionfur	material	Lion fur
+lotr:wargfur	material	Warg fur
 lotr:item.wargfur	material	Warg fur
 thebetweenlands:anadia_scales	material	Anadia scales
 ganysnether:silverfishscale	material	Silverfish scale
+lotr:orcbone	material	Orc bone
 lotr:item.orcbone	material	Orc bone
+lotr:trollbone	material	Troll bone
 lotr:item.trollbone	material	Troll bone
+lotr:wargbone	material	Warg bone
 lotr:item.wargbone	material	Warg bone
+lotr:rhinohorn	material	Rhino horn
 lotr:item.rhinohorn	material	Rhino horn
+lotr:gemsbokhorn	material	Gemsbok horn
 lotr:item.gemsbokhorn	material	Gemsbok horn
+lotr:kinearawhorn	material	Kine horn
 lotr:item.kinearawhorn	material	Kine horn
 botania:mana_string	material	Mana string
 witchery:golden_thread	material	Golden thread
@@ -158,7 +173,59 @@ botania:mana_string	basic_string	Mana cord
 farmersdelight:straw	basic_string	Straw cord
 farmersdelight:canvas	basic_string	Canvas cord
 witchery:golden_thread	basic_string	Golden cord
+lotr:gemsbokhide	basic_string	Gemsbok cord
 lotr:item.gemsbokhide	basic_string	Gemsbok cord
+lotr:lionfur	basic_string	Lion-hide cord
 lotr:item.lionfur	basic_string	Lion-hide cord
+lotr:wargfur	basic_string	Warg-hide cord
 lotr:item.wargfur	basic_string	Warg-hide cord
 thebetweenlands:lurker_skin	basic_string	Lurker cord
+#
+# LC Test Pack audit (2026-12-23)
+aether:zanitegemstone	material	Zanite
+aether:enchantedgravitite	material	Gravitite
+aether:holystone	material	Holystone
+aether:holystone1	material	Holystone
+aether:skyrootplank	material	Skyroot
+dura_steel	material	High-speed steel
+cdalloy	material	Cadmium steel
+tcalloy	material	Technetium steel
+weaponsteel	material	Weapon steel
+combine_steel	material	CMB steel
+chainsteel	material	Heavy chainsteel
+schrabidate	material	Ferric schrabidate
+meteorite_forged	material	Forged meteorite
+rad	material	Radioactive gem
+volcanic	material	Volcanic gem
+electrum_flux	material	Fluxed electrum
+crystal_flux	material	Flux crystal
+gelid	material	Gelid gem
+lotr:dwarfsteel	material	Dwarven steel
+lotr:bluedwarfsteel	material	Blue Dwarven steel
+lotr:elfsteel	material	Elven steel
+lotr:uruksteel	material	Uruk steel
+lotr:orcsteel	material	Orc steel
+candycraftmod:pez	material	PEZ
+astral_starmetal	material	Astral starmetal
+twilightforest:twilight_oak_planks	material	Twilight oak
+twilightforest:canopy_planks	material	Canopy wood
+twilightforest:mangrove_planks	material	Twilight mangrove
+twilightforest:dark_planks	material	Darkwood
+twilightforest:time_planks	material	Timewood
+twilightforest:trans_planks	material	Transwood
+twilightforest:mine_planks	material	Minewood
+twilightforest:sort_planks	material	Sortwood
+immersiveengineering:treated_wood	material	Treated wood
+immersiveengineering:hemp_fabric	material	Tough fabric
+twilightforest:arctic_fur	basic_string	Arctic-fur cord
+twilightforest:alpha_fur	basic_string	Yeti-fur cord
+irons_spellbooks:dragonskin	basic_string	Dragonskin cord
+quark:ravager_hide	basic_string	Ravager-hide cord
+mynethersdelight:hoglin_hide	basic_string	Hoglin-hide cord
+atum:wolf_pelt	basic_string	Wolf-pelt cord
+immersiveengineering:hemp_fiber	basic_string	Hemp cord
+weaversparadise:silk_cloth	basic_string	Silk cord
+weaversparadise:cotton_cloth	basic_string	Cotton cord
+ebwizardry:magic_silk	basic_string	Magic-silk cord
+atum:linen_cloth	basic_string	Linen cord
+immersiveengineering:hemp_fabric	basic_string	Hemp-cloth cord

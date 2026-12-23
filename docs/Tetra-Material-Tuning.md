@@ -131,12 +131,12 @@ enchantability x 6 (iron 14 -> 84, diamond 10 -> 60), raised by rank, unless the
 | elvorium, mauftrium | Alfheim 2400 / 3000 uses, enchantability 30 / 40 | magic 200 / 240 |
 | azurite, umarite, bloodstone | Shadow World 500 / 4000 / 1500 uses, enchantability 25 / 14 / 16 | magic 162 / 90 / 108 |
 | meteorite | TAIGA's Tinkers meteorite and Shadow World's METEORITE (5 / 3000 / 20 / 4 / 10, Shadow dimension ore) share the name | R3 either way: the Shadow dimension is R3 too |
-| gelid enderium | Redstone Armory: unbreakable while charged, enchantability 15 | magic 90, energized |
-| dark steel (new row) | Ender IO 3 / 1561 / 7 / 2 / 25; alloy smelter iron + coal dust + obsidian | R2 top: 6 / 820, magic 156. **Not generated yet**: its ingot is `itemAlloy:6`, a subtype item, so the repair-item match is skipped and the name match fails, the same gap as Botania's elementium. The row waits for the generic fix (accept a material that has a row) |
+| gelid enderium | Redstone Armory: unbreakable while charged, enchantability 15 | magic 126, energized 2 |
+| dark steel | Ender IO 4 / 2000 / 8 / 3 / 25 | R2 top by its cheap route: 6 / 820, magic 156, energized |
 
-Other older-mod tool materials, and why they have no row: Ganys End endium (131 uses) and Gamandium (200) are under
-the 250-use floor. Reinforced endium, CandyCraft PEZ and Honey, Electroblob's MAGICAL, Forbidden Magic's Bloodsucker,
-Magic Cookies and Ichor are single tools or items with no ingot to match. Twilight Forest 1.12.2's ironwood, steeleaf,
+Other older-mod tool materials, and why they have no row: Gamandium (200 uses) is under
+the 250-use floor. Electroblob's MAGICAL, Forbidden Magic's Bloodsucker and Magic Cookies are single tools or items with no
+ingot to match. Endium, CandyCraft PEZ and honeycomb and Thaumic Tinkerer's ichorium have rows since 2026-12-23. Twilight Forest 1.12.2's ironwood, steeleaf,
 knightmetal and fiery: with Tetranomicon in the pack its own `twilightforest_*` materials claim the ingots and win; without it
 (the LC Test Pack) they get this table's rows (see "LC Test Pack" below).
 
@@ -265,7 +265,7 @@ Character adjusts **within** the band, never across it:
   efficiency, `stabilizing`, `workable`, `shiny` texture.
 - **hard, heavy** (lead, ardite, manyullyn, dense alloys): higher primary and secondary, lower efficiency, `heavy`
   texture.
-- **crystal** (gems): no tertiary, integrity gain 2, `arrested`, `shiny,crude` textures.
+- **crystal** (gems): no tertiary, integrity gain 2, `arrested` only where Tetra's own like it has it (diamond-like crystals; it stops settling, a drawback), `shiny,crude` textures.
 - **magical** (thaumium, manasteel, elementium): magic 130-180 (R5-R6 up to 240), `stabilizing`; at most one magic trait.
 - **energy tools** (a material whose own mod made unbreakable, flux-charged tools): `energized` only. No unbreaking,
   no ender or fire drawbacks, nothing stacked on it.
@@ -330,18 +330,18 @@ are recorded for context and were **not** used for the tier: the cheapest route 
 | hsla | RotaryCraft blast furnace at 600 C: iron ingot + coal (charcoal, coke) consumed, gunpowder and sand by chance. The furnace is heated by adjacent lava (+600) or fire, no shaft power | lava | RotaryCraft's Tinkers HSLA 2 / 600 / 12 / 3 / 1.2. Not `ingotSteel` unless RotaryCraft's HSLADICT option is on (default off) | R2 |
 | lead | TF lead ore (8 veins of 8 per chunk, y 10-35), furnace | iron pick | TF's Tinkers lead 1 / 250 / 9 / 2 / 1.1, Stonebound I | R1 |
 | silver | TF silver ore (6 veins of 8, y 5-30), furnace | iron pick | TF's Tinkers silver 2 / 80 / 12 / 3 / 1.3 | R1-R2 |
-| nickel | TF nickel ore (3 veins of 4, y 5-20), furnace; 10% byproduct of pulverizing iron ore | iron pick | TF's Tinkers nickel 2 / 750 / 11 / 2 / 1.35, reinforced I | R2 |
-| invar | 2 iron + 1 nickel -> 3 (TF dust crafting, TE induction smelter, Tinkers) | nickel | TF's Tinkers invar 2 / 450 / 7 / 2 / 1.4, reinforced I | R2 |
+| nickel | TF nickel ore (3 veins of 4, y 5-20), furnace; 10% byproduct of pulverizing iron ore | iron pick | TF's Tinkers nickel 2 / 750 / 11 / 2 / 1.35, reinforced I | R1 (LC Test Pack: ElectriCraft) |
+| invar | 2 iron + 1 nickel -> 3 (TF dust crafting, TE induction smelter, Tinkers) | nickel | TF's Tinkers invar 2 / 450 / 7 / 2 / 1.4, reinforced I | R1 (LC Test Pack) |
 | electrum | 1 gold + 1 silver -> 2 (TF dust crafting, induction smelter, Tinkers) | silver | TF's Tinkers electrum 1 / 90 / 17 / 2 / 1.4, reinforced I, stonebound I | R2 |
-| platinum | TF platinum ore: 1 sparse vein of 3 per chunk, y 5-30 (rare as diamond); 10% byproduct of pulverizing nickel ore | iron pick | TF's Tinkers platinum 4 / 1050 / 14 / 5 / 1.5, reinforced II | R3 |
-| enderium | TF: 2 tin + 1 silver + 1 platinum dust + a bucket of resonant ender (1000 mB, 4 ender pearls in a magma crucible) -> 4 enderium dust; enderium is on TE's blast list, so the dust becomes an ingot only in an induction smelter with pyrotheum (blaze powder from the Nether) | Nether, platinum, three TE machines | none of its own (the old generator gave it Redstone Armory's gelid tool material by name) | R4 |
-| gelid_enderium | Redstone Armory: transposer fills an enderium ingot with 1000 mB cryotheum (blizz powder) | everything enderium needs plus cryotheum | RA_GELID_ENDERIUM 15 / unbreakable / 20 / 10 / 15: flux tools that run on energy | R5 |
+| platinum | TF platinum ore: 1 sparse vein of 3 per chunk, y 5-30 (rare as diamond); 10% byproduct of pulverizing nickel ore | iron pick | TF's Tinkers platinum 4 / 1050 / 14 / 5 / 1.5, reinforced II | R2 (LC Test Pack) |
+| enderium | TF: 2 tin + 1 silver + 1 platinum dust + a bucket of resonant ender (1000 mB, 4 ender pearls in a magma crucible) -> 4 enderium dust; enderium is on TE's blast list, so the dust becomes an ingot only in an induction smelter with pyrotheum (blaze powder from the Nether) | Nether, platinum, three TE machines | none of its own (the old generator gave it Redstone Armory's gelid tool material by name) | R3 (LC Test Pack: smeltery) |
+| gelid_enderium | Redstone Armory: transposer fills an enderium ingot with 1000 mB cryotheum (blizz powder) | everything enderium needs plus cryotheum | RA_GELID_ENDERIUM 15 / unbreakable / 20 / 10 / 15: flux tools that run on energy | R4 (LC Test Pack) |
 | pig_iron | Tinkers smeltery: 144 mB iron + 640 mB emerald (one emerald) + 80 mB blood -> 1 ingot (`PHConstruct` default return 1) | an emerald an ingot | Tinkers 3 / 250 / 6 / 2 / 1.3, Tasty | R2 |
 | alumite | Tinkers smeltery: 80 aluminium + 32 iron + 32 obsidian (mB) -> 48 mB: 5 aluminium + 2 iron + 2 obsidian ingots' worth -> 3. Aluminium ore overworld (Tinkers, density 3) or aluminium oreberries; molten obsidian from lava + water in the smeltery | smeltery | Tinkers 4 / 700 / 8 / 3 / 1.3, reinforced II | R2 |
-| cobalt | Tinkers Nether ore (density 8), needs a harvest-level-4 pick (`TinkerWorld`: `oreSlag` meta 1 and 2 at level 4, i.e. an alumite or steel Tinkers pick); melts in the smeltery, or in a TE induction smelter with pyrotheum (blast list) | Nether, a level-4 Tinkers pick | Tinkers 4 / 800 / 14 / 3 / 1.75, reinforced II | R3 |
+| cobalt | Tinkers Nether ore (density 8), needs a harvest-level-4 pick (`TinkerWorld`: `oreSlag` meta 1 and 2 at level 4, i.e. an alumite or steel Tinkers pick); melts in the smeltery, or in a TE induction smelter with pyrotheum (blast list) | Nether, a level-4 Tinkers pick | Tinkers 4 / 800 / 14 / 3 / 1.75, reinforced II | R2 (LC Test Pack: NTM) |
 | ardite | as cobalt | as cobalt | Tinkers 4 / 500 / 8 / 3 / 2.0, Stonebound II | R3 |
 | manyullyn | Tinkers smeltery 16 cobalt + 16 ardite -> 16 mB: 2 Nether ingots per ingot | as cobalt | Tinkers 5 / 1200 / 9 / 4 / 2.5 | R3-R4 |
-| titanium | Mariculture crucible furnace: molten rutile + molten magnesium -> titanium (melting point 1662 C). Rutile comes from ocean-floor limestone veins (1 per 500 limestone) | ocean, crucible furnace and its heat | Mariculture's Tinkers titanium 4 / 650 / 15 / 2 / 1.5, reinforced II | R3 |
+| titanium | Mariculture crucible furnace: molten rutile + molten magnesium -> titanium (melting point 1662 C). Rutile comes from ocean-floor limestone veins (1 per 500 limestone) | ocean, crucible furnace and its heat | Mariculture's Tinkers titanium 4 / 650 / 15 / 2 / 1.5, reinforced II | R1 (LC Test Pack: NTM) |
 | thaumium | Thaumcraft crucible: iron ingot + 4 Praecantatio, research THAUMIUM (`ConfigRecipes`) | crucible, early research | TC thaumium tools 3 / 400 / 7 / 2 / 22; Tinkers thaumium 3 / 400 / 7 / 2 / 1.3, Thaumic | R2 |
 | thauminite | Thaumic Bases crucible: 1 thaumium ingot + 1 of each primal + 8 Vitreus + 2 Fabrico -> 8 nuggets (9 nuggets make an ingot) | research TB.Thauminite, right after TB.THAUMIUM | Thaumic Bases 3 / 974 / 7 / 2.8 / 15 | R2 (top) |
 | shadow (shadow metal) | Tainted Magic: Thaumcraft crucible, iron ingot + 3 Tenebrae + 7 Metallum + 2 Praecantatio | research SHADOWMETAL, child of the auto-unlocked TAINTEDMAGIC entry | Tainted Magic 3 / 2500 / 17 / 6 / 30 | R2 |
@@ -355,7 +355,7 @@ are recorded for context and were **not** used for the tier: the cheapest route 
 | liquified_coralium | the refined coralium ingot: liquified coralium ore smelted 1:1. The ore is Abyssal Wasteland only (8 tries per chunk, y 0-29, harvest 4); liquid coralium also turns neighbouring ores into it, only in the Wasteland | Gateway Key (two rituals, blaze rods), abyssalnite pick | CORALIUM 5 / 1800 / 12 / 5 / 14; the plague comes from an enchantment, not the material | R3 |
 | dreadium | dreadshards from Dreadlands mobs and mineshaft chests, 1 shard -> 1 ingot in the Transmutator | Dreadlands: Asorah boss, an Abyssal stronghold item, 10k PE ritual | DREADIUM 6 / 2300 / 14 / 6 / 15 | R4 |
 | ethaxium | Transmutator turns End stone into ethaxium, smelted to bricks, 8 bricks + a life crystal (crystallizer) -> 1 ingot; or 4 bricks + an oblivion catalyst | End, Abyssal Wasteland, Dreadlands crystallizer | ETHAXIUM 8 / 2800 / 16 / 8 / 20; its pick mines ethaxium 10x faster | R5 |
-| mithril | LOTR mithril ore deep in the Misty Mountains (about 1 vein per 4 chunks, y 0-16), smelts only in a Dwarven Forge (+1 dwarf alignment, or a found forge); mithril ingots in dwarven-mine chests (weight 10). TF's mithril (mana infused) ore never generates and has no other recipe | Middle-earth (a cheap gold ring), Misty Mountains, a forge | LOTR_MITHRIL 4 / 2400 / 9 / 5 / 8 | R4 |
+| mithril | LOTR mithril ore deep in the Misty Mountains (about 1 vein per 4 chunks, y 0-16), smelts only in a Dwarven Forge (+1 dwarf alignment, or a found forge); mithril ingots in dwarven-mine chests (weight 10). TF's mithril (mana infused) ore never generates and has no other recipe | Middle-earth (a cheap gold ring), Misty Mountains, a forge | LOTR_MITHRIL 4 / 2400 / 9 / 5 / 8 | R4 low (LC Test Pack: Iron's Spells) |
 
 ### Gems and stones
 
@@ -462,7 +462,7 @@ Nether, a mod dimension or a simple machine; 2 mid; 3 late; 4 endgame).
 | `abyssalcraft:dreadcloth` | dread fragments (Dreadlands mobs) + string + leather | Dreadlands (Asorah key) | R3 (2) |
 | `taintedmagic:crimson_stained_cloth`, `shadow_imbued_cloth` | enchanted fabric + crimson blood / shadow metal | Thaumcraft mid | R3 (2) |
 | `thaumicbases:bloody_enchanted_fabric`, `void_cloth` | enchanted fabric + blood / void | Thaumcraft mid | R3 (2), R3 top |
-| `witchery:woven_cruor` | Witchery blood-woven cloth (spinning wheel); recipe not read in full | mid Witchery | R3 (2) |
+| `witchery:woven_cruor` | white wool blooded by a level 4 vampire's bone needle (125 blood), smelted | vampirism | R4 low |
 | `magichem:chromatic_silk`, `auroral_silk` | MnA tier 5 / Magichem sublimation tier 5 | late | R5, R6 |
 | `thaumictinkerer:ichorcloth` | enchanted fabric + ichor (Kami); its robes are unbreakable | Thaumcraft endgame | R6 |
 
@@ -545,64 +545,156 @@ How the list works (generic, `tetra-extra-materials.tsv`):
   name (three mods' "Obsidian rod", Middle-earth's and Pastel's topaz) are told apart: every one but the first (an unqualified key first)
   gets its mod's name in front ("Redstone Arsenal obsidian rod", "Pastel topaz"). Gem sockets take the final name, renames included;
 
-### LC Test Pack (2026-12-18)
+### LC Test Pack (2026-12-18, audited 2026-12-23)
 
-The pack the layer is tested with (CurseForge "LC Test Pack", 172 mods, NeoForge 21.1.268). Its legacy mods bring metals the
-earlier lists did not cover, and some of its modern mods make old materials cheaper, so two ranks moved. Researched from the
-pack's own jars and configs (ore generation as the pack ships it). Without Tetranomicon in the pack, every ingot below with
-real tools (Ender IO's dark steel, end steel and stellar alloy, Twilight Forest's four, Thermal's tin) is generated anyway;
-the rest are generated because they have a row.
+The pack the layer is tested with (CurseForge "LC Test Pack", 172 mods and eight bundled jars, NeoForge 21.1.268). The first pass had
+several routes from memory and missed HBM's Nuclear Tech Mod (NTM), which sits in a jar inside a jar. On 2026-12-23 every row was
+read again from the mods' recipes, bytecode, loot tables and the pack's own configs, and each finding was checked a second time.
 
-Ranks that moved (cheapest route across the pack):
+A row is one material for every pack, ranked for the pack it was last tuned for. **Titanium, tungsten and cobalt are cheap here only
+because of NTM's overworld ores**; a pack without NTM would rank titanium and tungsten R3 (Mariculture's crucible furnace, the IE arc furnace).
+
+Older rows whose rank moved:
 
 | material | was | now | why |
 |---|---|---|---|
-| platinum | R3, 1400 / 6.6 | R2 top, 800 / 5.6, iron tier | Create Propulsion adds a common overworld platinum ore (7 + 4 tries of 4-8) |
-| mithril | R4, 2500 / 7.8 | R3 top, 1900 / 7.6 | Iron's Spells mithril ore deep in deepslate (7 tries of 3, y -63..-38), 4 blasted scraps an ingot: like ancient debris, cheaper than LOTR's Misty Mountains ore |
-| cobalt, ardite | R3 | R3 (unchanged) | the pack's Tinkers config still generates both ores (density 8); TAIGA is not needed for them |
-| dark steel | no effect | energized 1 | Ender IO's Empowered upgrade runs dark steel, end steel and stellar alloy tools on energy |
+| titanium | R3, 1450 / 6.5 | R1, 380 / 5.5 | NTM ore, 8 veins of 6 a chunk, plain furnace |
+| cobalt | R3, 1250 / 6.4 | R2 top, 820 / 6 | NTM ore near bedrock, diamond-rare, no Nether |
+| nickel, invar | R2 | R1 top | ElectriCraft nickel, 6 veins of 8 |
+| platinum | R3, 1400 / 6.6 | R2 top, 800 / 5.6 | TE induction smelter: nickel ore + cinnabar gives a platinum ingot; four rare ores besides |
+| enderium | R4, 2400 / 7.6 | R3 low, 1400 / 6.8 | Tinkers smeltery on lava: 4 ingots from 2 tin, 1 silver, 1 platinum and 4 pearls; no Nether |
+| gelid enderium | R5, 3400 / 9.5 | R4 low, 2200 / 7.8 | it follows enderium |
+| mithril | R4, 2500 / 7.8 | R4 low, 1900 / 7.6 | Iron's Spells ore, pulverized 1 -> 2; the netherite-level pick is the gate |
+| dark steel | no effect | energized 1 | Ender IO's energy upgrade pays its tools' wear |
 
-New rows:
+NTM's own tools do not extend the game's tiered tool class, so its metals get a material only through a row here. Its Space content (iridium,
+palladium, its own nickel and zinc) is off in this pack.
 
-| material | mod | route | rank | dur / hardness / eff | effect |
+The pack's rows, cheapest first (uses / hardness / efficiency):
+
+| material | category | rank | numbers | effect | cheapest route |
 |---|---|---|---|---|---|
-| tin | Thermal Foundation | common ore, furnace | R1 | 220 / 5 / 6 | |
-| zinc | Create, Immersive Intelligence | common ore, furnace; soft and brittle | R1 | 200 / 4.8 / 6.4 | |
-| aluminum | Immersive Engineering | bauxite ore (8 veins of 4), furnace; light | R1 | 240 / 4.8 / 8 | |
-| crude steel | Ender IO Endergy | alloy smelter: iron, cobblestone, clay | R2 low | 380 / 5.4 / 6.6 | |
-| conductive iron | Ender IO | alloy smelter: iron, redstone | R2 low | 400 / 5.4 / 7 | |
-| brass | Create (also IE/II) | mixing copper + zinc | R2 | 480 / 5.4 / 7.6 | |
-| constantan | Immersive Engineering | copper + nickel dust; nickel uncommon | R2 | 560 / 5.6 / 7 | |
-| electrical steel | Ender IO | alloy smelter: iron, coal dust, silicon | R2 | 600 / 5.8 / 7.6 | |
-| pulsating iron | Ender IO | alloy smelter: iron, ender pearl | R2 | 640 / 5.6 / 8 | |
-| energetic alloy, energetic silver | Ender IO, Endergy | gold or silver + redstone + glowstone; soft and precious | R2 | 260-280 / 4.6 / 11-11.5 | |
-| vibrant alloy, vivid alloy | Ender IO, Endergy | energetic alloy or silver + ender pearl | R2 top | 760-780 / 5.6 / 9-9.2 | |
-| arcane | Iron's Spells | 8 arcane essence around an iron, copper or gold ingot | R2 | 560 / 5.6 / 8.4 | stabilizing 20 |
-| astral starmetal | Astral Sorcery | iron ore in liquid starlight (early magic), smelted | R2 top | 800 / 6 / 8.6 | stabilizing 20 |
-| aquamarine (gem) | Astral Sorcery | aquamarine shale in sand by water | R1 | 600 / 4.9 / 6.6 | |
-| signalum, lumium | Thermal Expansion | copper/tin + silver + destabilized redstone / energized glowstone, induction smelter | R3 | 950-1000 / 5.8-6 / 10-10.5 | |
-| khnumite | Atum 2 | khnumite ore in the Atum dimension | R3 | 900 / 6 / 7.6 | |
-| ironwood | Twilight Forest | liveroot + iron + gold nugget, smelted | R3 | 1100 / 6.2 / 8, iron tier | |
-| steeleaf | Twilight Forest | steeleaf leaves; light and springy | R3 | 900 / 6.4 / 9.6 | prosperous 1 (TF's steeleaf pickaxe has Fortune) |
-| soularium | Ender IO | gold + soul sand (Nether) | R3 | 950 / 6.2 / 7.6 | |
-| tungsten | Immersive Intelligence | uncommon deep ore, arc furnace only; hard and heavy | R3 | 1700 / 7 / 8.5 | |
-| crystalline alloy | Ender IO Endergy | gold + pulsating crystal + glowstone | R3 | 1400 / 6.6 / 9.6 | |
-| nethersteel | Create Big Cannons | heated mixing: 1 netherite scrap + 4 steel -> 8 | R3 top | 1850 / 7.4 / 9.6 | |
-| zanite (gem) | the Aether | common ore of the floating islands | R3 | 1000 / 5.8 / 8.4, iron tier | |
-| holystone (stone), skyroot (wood) | the Aether | the dimension's rock and trees | R3 | 300 / 4.6 / 5; 110 / 3.6 / 2.5 | |
-| naga scale, arctic fur | Twilight Forest | the Naga; arctic foxes and yetis | R3 | 600; 450 | |
-| end steel | Ender IO | dark steel + end stone + obsidian | R4 | 2200 / 7.4 / 10.4 | energized 1 |
-| gravitite | the Aether | deep ore enchanted with ambrosium in the Altar | R4 | 2000 / 7.4 / 10 | |
-| knightmetal | Twilight Forest | armor shards from the Knight Phantoms' stronghold | R4 | 2300 / 7.8 / 10 | armorPenetration 20 (TF: more damage to armored targets) |
-| melodic alloy | Ender IO Endergy | end steel + chorus fruit + crystalline alloy | R4 top | 2300 / 7.6 / 10.6 | |
-| pyrium | Iron's Spells | only the Nether citadel's vault; blasts into 5 ancient debris | R5 low | 3100 / 9 / 12 | |
-| fiery | Twilight Forest | fiery blood (Hydra) or tears (Ur-Ghast) + iron | R5 | 3300 / 9.4 / 12.5 | |
-| stellar alloy | Ender IO Endergy | melodic alloy + nether star + end stone; Ender IO's last alloy | R5 top | 3700 / 9.6 / 13.5 | energized 2 |
+| zinc | metal | R1 | 200 / 4.8 / 6.4 |  | Create zinc ore (8 tries of 12, y -63..70) or II zinc ore (2 veins of 10), furnace; a soft, brittle metal, below tin |
+| tin | metal | R1 | 220 / 5 / 6 |  | TF tin ore (8 veins of 8, y 20-55) or ElectriCraft's (8 of 8), furnace; soft like lead but light; TF gave it tools |
+| crude steel | metal | R1 (bottom) | 220 / 5 / 5 |  | Ender IO Endergy alloy smelter, 1 gravel + 1 clay ball + 1 cobblestone -> 1 (no iron in it); a metal made of rubble, so stone-like |
+| aluminum | metal | R1 | 240 / 4.8 / 8 |  | ElectriCraft aluminum ore (10 veins of 8, y 60-128, stone pick) or IE bauxite (8 of 4, y 40-85), furnace; light metal: low density, fast |
+| gunmetal | metal | R1 | 320 / 5.3 / 6 |  | Point Blank, 1 iron + 1 copper crafted into a mesh, furnace; or 1 copper + 1 aluminium on an NTM anvil |
+| uranium | metal | R1 (top) | 340 / 5.3 / 5.6 | irradiated=1 | NTM uranium ore (7 veins of 5, up to y 32, iron pick), furnace; also IE, ReactorCraft and Artifice ore; NTM's ingot is radioactive -> irradiated; soft and dense |
+| brass | metal | R1 (top) | 360 / 5.2 / 7.2 |  | 3 copper dust + 1 zinc dust -> 4 by hand (dusts from ore + IE hammer), furnace; or IE alloy kiln 3 + 1 -> 4; Create's mixer needs a heated basin, 1 + 1 -> 2 |
+| constantan | metal | R1 (top) | 370 / 5.3 / 6.8 |  | 1 copper + 1 nickel -> 2: IE dust crafting + furnace or alloy kiln; both ores are common |
+| tungsten | metal | R1 (top) | 380 / 5.5 / 6 |  | NTM tungsten ore, common (10 veins of 8, up to y 64, iron pick), plain furnace; only Immersive Intelligence's own ore needs the IE arc furnace; very dense and stiff |
+| `weaversparadise:cotton_cloth` | fabric | R1 | 290 / 1 / - |  | Weavers Paradise, about 24 raw cotton on a spinning jenny and the clothcrafting station |
+| `immersiveengineering:hemp_fabric` | fabric | R1 | 320 / 1.2 / - |  | Immersive Engineering, 8 hemp fibre + 1 stick; its "tough fabric" |
+| `weaversparadise:silk_cloth` | fabric | R1 | 330 / 1 / - |  | Weavers Paradise, about 30 string on a spinning jenny and the clothcrafting station |
+| `ebwizardry:magic_silk` | fabric | R1 (top) | 420 / 1.2 / - | stabilizing=10 | Electroblob's Wizardry, 4 string + 1 magic crystal; the cloth of its robes -> magic |
+| `immersiveengineering:hemp_fiber` | fibre | R1 | 260 / 1.1 / - |  | Immersive Engineering hemp, seeds from grass, up to 3 fibres a ripe crop; a step over string |
+| aquamarine | gem | R1 | 600 / 4.9 / 6.6 |  | Astral Sorcery aquamarine shale in sand (64 tries a chunk, y 48-66), about 2.7 gems a block with a stone shovel; a soft gem |
+| `autumnity:snail_shell_piece` | scale | R1 | 250 / 3.9 / - |  | Autumnity, 1 when a baby snail grows up; like Tetra's turtle scute |
+| `atmospheric:yucca_planks` | wood | R1 | 64 / 2.8 / 2.1 |  | Atmospheric yucca, overworld; light |
+| `atmospheric:aspen_planks` | wood | R1 | 70 / 3 / 2.2 |  | Atmospheric aspen, overworld; on Tetra's oak scale |
+| `atmospheric:laurel_planks` | wood | R1 | 74 / 3.2 / 2.2 |  | Atmospheric laurel, overworld; on Tetra's oak scale |
+| `autumnity:maple_planks` | wood | R1 | 78 / 3.3 / 2.2 |  | Autumnity maple, overworld; on Tetra's oak scale |
+| `atmospheric:kousa_planks` | wood | R1 | 78 / 3.3 / 2.2 |  | Atmospheric kousa, overworld; on Tetra's oak scale |
+| `atmospheric:morado_planks` | wood | R1 | 88 / 3.5 / 2.3 |  | Atmospheric morado, overworld; on Tetra's oak scale |
+| `atmospheric:grimwood_planks` | wood | R1 | 95 / 3.6 / 2.4 |  | Atmospheric grimwood, overworld; on Tetra's oak scale |
+| `atmospheric:rosewood_planks` | wood | R1 | 105 / 3.8 / 2.6 |  | Atmospheric rosewood, overworld; hard and dense |
+| `immersiveengineering:treated_wood` | wood | R1 (top) | 130 / 3.6 / 2.6 |  | 8 planks + a bucket of creosote (IE coke oven: 2 coal or 4 logs) -> 8; IE's own tool handles are made of it |
+| energetic alloy | metal | R2 | 260 / 4.6 / 11 |  | Ender IO alloy smelter, 1 gold + 1 redstone + 1 glowstone dust -> 1 (witches drop glowstone, so no Nether needed); soft and precious like gold |
+| energetic silver | metal | R2 | 280 / 4.6 / 11.5 |  | Ender IO Endergy alloy smelter, 1 silver + 1 redstone + 1 glowstone dust -> 1; the silver twin of energetic alloy |
+| conductive iron | metal | R2 (low) | 400 / 5.4 / 7 |  | Ender IO alloy smelter, 1 iron + 1 redstone dust -> 1 (10,000 RF) |
+| beryllium | metal | R2 (low) | 420 / 5.4 / 8 |  | NTM beryllium ore (6 veins of 4, up to y 32, iron pick), furnace; the lightest metal here, stiff |
+| electrical steel | metal | R2 | 600 / 5.8 / 7.6 |  | Ender IO alloy smelter, steel + silicon, or iron + coal dust + silicon (silicon: SAG mill, 50% per sand) |
+| pulsating iron | metal | R2 | 640 / 5.6 / 8 |  | Ender IO alloy smelter, 1 iron + 1 ender pearl -> 1 |
+| signalum | metal | R2 | 640 / 5.8 / 8.6 |  | 3 copper + 1 silver + 10 redstone -> 4: Ender IO alloy smelter in one step, or TF dust crafting with a bucket of destabilized redstone (magma crucible) + plain furnace, or the smeltery |
+| lumium | metal | R2 (top) | 700 / 5.6 / 9 |  | 3 tin + 1 silver + 4 glowstone dust -> 4: Ender IO alloy smelter in one step, or TF dust crafting with a bucket of energized glowstone + plain furnace, or the smeltery |
+| vibrant alloy | metal | R2 (top) | 760 / 5.6 / 9 |  | Ender IO alloy smelter, energetic alloy + ender pearl |
+| vivid alloy | metal | R2 (top) | 780 / 5.6 / 9.2 |  | Ender IO Endergy alloy smelter, energetic silver + ender pearl |
+| cdalloy | metal | R2 (top) | 780 / 5.9 / 7.6 |  | NTM crucible, 8 steel + 1 cadmium -> 9; cadmium from ReactorCraft ore (3 veins of 9), smelted |
+| astral starmetal | metal | R2 (top) | 800 / 6 / 8.6 | stabilizing=20 | Astral Sorcery, an iron ore block under a focused starlight beam (a shrine's collector crystal + a Linking Tool) becomes starmetal ore; diamond pick, furnace 1:1; magic -> stabilizing |
+| dura steel | metal | R2 (top) | 820 / 6 / 8.4 |  | NTM crucible, 5 steel + 3 tungsten + 1 cobalt -> 9 (needs a steel anvil); NTM's high-speed steel |
+| `lotr:orcsteel` | metal | R3 (low) | 850 / 5.9 / 7 |  | LOTR morgul iron ore (20 veins of 8 in Mordor and Angmar), smelted in an Orc Forge; its own 400 uses / 6 / 2.5 |
+| ironwood | metal | R3 (low) | 900 / 6 / 7.8 |  | Twilight Forest, 1 liveroot + 1 iron ingot + 1 gold nugget -> 1 raw ironwood, smelted -> 2 ingots; only the portal as a gate; TF's own 512 uses, enchantability 25 |
+| steeleaf | metal | R3 | 900 / 6.4 / 9.6 | prosperous=1 | Twilight Forest chests (large hollow hill 1-4, labyrinth, dark tower), no boss needed for the first; renewable with Twilight Delight's ironwood leaves (4%); light and springy; TF's steeleaf pickaxe has Fortune II, the sword Looting II -> prosperous |
+| `lotr:uruksteel` | metal | R3 (low) | 900 / 6.2 / 7.2 |  | LOTR, iron ingot + coal in an Orc Forge; its own 550 uses / 6 / 3 / 5: hard and heavy |
+| `lotr:bluedwarfsteel` | metal | R3 (low) | 920 / 6.1 / 7.8 |  | LOTR, iron ingot + blue rock in a Dwarven Forge; its own 650 uses / 7 / 3 / 12 |
+| `lotr:galvorn` | metal | R3 (low) | 920 / 6.2 / 8 |  | LOTR, iron ingot + quendite crystal in a Dwarven Forge; its own 600 uses / 7 / 3 / 15 |
+| soularium | metal | R3 (low) | 950 / 6.2 / 7.6 |  | Ender IO alloy smelter, 1 gold + 1 soul sand (Nether) -> 1 |
+| `lotr:dwarfsteel` | metal | R3 (low) | 950 / 6.1 / 7.8 |  | LOTR, iron ingot + coal in a Dwarven Forge (Middle-earth); its own 700 uses / 7 / 3 |
+| `lotr:elfsteel` | metal | R3 (low) | 950 / 6 / 8.4 |  | LOTR, iron ingot + coal in an Elven Forge; its own 700 uses / 8 / 3 / 15: light and quick |
+| electrum flux | metal | R3 | 1000 / 6.2 / 10.5 | energized=1 | Redstone Arsenal, electrum dust + 200 mB destabilized redstone (TE transposer), then the induction smelter with pyrotheum; the metal of its flux tools (160,000 RF each) -> energized; soft and precious |
+| weaponsteel | metal | R3 | 1300 / 6.8 / 8.4 | criticalStrike=10/1.5 | NTM rotary furnace, 1 steel + 2 flux + 100 mB coker gas (a coker unit first); made for weapons -> criticalStrike |
+| crystalline alloy | metal | R3 | 1400 / 6.6 / 9.6 |  | Ender IO Endergy alloy smelter, 1 gold + 1 pulsating powder -> 1; the powder is a ground pulsating crystal: 1 diamond + 8 pulsating iron nuggets |
+| end steel | metal | R3 (low) | 1400 / 6.7 / 9.8 | energized=1 | Ender IO alloy smelter, dark steel + obsidian + end stone; no End trip: end stone is cast in Tinkers from obsidian + 1/5 molten ender pearl; Ender IO's own 2000 uses / 12 / 5 / 30; its energy upgrade pays the wear -> energized |
+| duraluminium | metal | R3 (top) | 1400 / 6.4 / 10 |  | Immersive Intelligence, IE arc furnace, 6 aluminium + copper + zinc + iron + silicon -> 6; the silicon is the long part; light and springy |
+| ferrouranium | metal | R3 (top) | 1500 / 7 / 7.6 | armorPenetration=15 | NTM crucible, 2 steel + 1 uranium-238 -> 3 (gas centrifuges or a SILEX); depleted uranium -> armorPenetration; the alloy itself is not radioactive |
+| meteorite forged | metal | R3 (top) | 1550 / 6.9 / 8.4 |  | NTM, 2 hot meteorite ingots on a tier 3 (desh) anvil; the metal of its meteorite swords |
+| nethersteel | metal | R3 (top) | 1600 / 7 / 9.2 |  | Create Big Cannons, superheated mixing (blaze cakes), 1 netherite scrap + 4 steel -> 8, or + 8 cast iron -> 8 |
+| `aether:enchantedgravitite` | metal | R3 (top) | 1600 / 6.9 / 9.4 |  | the Aether, 1 gravitite ore (6 veins of 4, y 0-31, iron pick) + 3 ambrosium shards in the Altar; no boss, no second dimension; it floats -> low density; the Aether's own diamond tier |
+| desh | metal | R3 | 1600 / 6.4 / 7 |  | NTM, rare earth ore shredded, then a chemical plant with light oil + mercury; or vault loot; the worker's alloy: its own tools never break but are slow -> top durability, low speed |
+| tcalloy | metal | R3 (top) | 1600 / 6.8 / 9 |  | NTM, 8 steel + 1 technetium -> 9; technetium from reprocessed ZIRNOX reactor fuel |
+| `atum:linen_cloth` | fabric | R3 (low) | 520 / 1.1 / - |  | Atum 2, 1 flax spun into 3 thread -> 1 cloth |
+| `candycraftmod:honeycomb` | gem | R3 (low) | 850 / 5.7 / 7.8 |  | CandyCraft Sugar Factory, 1 honey block (9 shards of a very common ore) -> 1; its own tools 3 / 400 / 7 / 2 / 18 |
+| `aether:zanitegemstone` | gem | R3 (low) | 1000 / 5.8 / 8.4 | stonebound=1 | the Aether, zanite ore (15 veins of 8, y 0-63, stone pick); its own iron tier; its tools "grow stronger" (dig faster) as they wear -> stonebound |
+| `candycraftmod:pez` | gem | R3 | 1250 / 6.4 / 8.6 |  | CandyCraft PEZ ore (2 veins of 8, y 5-16, diamond pick), smelted in its Sugar Furnace; its own tools 4 / 1034 / 7.6 / 3.4 / 3 |
+| crystal flux | gem | R3 | 1650 / 6.2 / 8.6 | energized=1 | Redstone Arsenal, 1 diamond + 200 mB destabilized redstone in a TE transposer; a diamond that holds flux -> energized |
+| gelid | gem | R3 (top) | 1850 / 6.6 / 9.2 | frostbite=1 | Redstone Armory, 1 flux crystal + 1000 mB cryotheum in a TE transposer; needs a Legacy Connector newer than 0.5.8-nightly.510; filled with cryotheum -> frostbite |
+| `twilightforest:naga_scale` | scale | R3 (2) | 600 / 4.6 / - |  | Twilight Forest, the Naga (first boss, no gate) drops 6-11; Twilight Delight's cutting board gives more from its meat and trophy |
+| `atum:wolf_pelt` | skin | R3 | 360 / 3.4 / - |  | Atum 2 desert wolves, 1-3 (alpha 2-6) |
+| `mynethersdelight:hoglin_hide` | skin | R3 (low) | 360 / 3.5 / - |  | My Nether's Delight, 35% from a hoglin killed with a knife |
+| `twilightforest:arctic_fur` | skin | R3 (top) (2) | 520 / 3.9 / - |  | Twilight Forest yetis and winter wolves, 0-2 each, in the snowy forest (behind the Lich) |
+| `quark:ravager_hide` | skin | R3 | 750 / 4.2 / - |  | Quark, 1 per ravager (raids) |
+| khnumite | stone | R3 by place, stone by nature | 260 / 4.4 / 4.6 |  | Atum 2, dug as an item from khnumite blocks (4 tries of 5, y 0-20) with a shovel, no smelting; its own 160 uses / 3.6 / 1.1, below stone's speed |
+| `aether:icestone` | stone | R3 | 260 / 4.4 / 4.8 | frostbite=1 | the Aether, icestone (10 veins of 10, stone pick); it freezes water and lava beside it -> frostbite |
+| `aether:holystone` | stone | R3 | 300 / 4.6 / 5 |  | the Aether's common rock; mined blocks are its second subtype (holystone1), crafting gives the first |
+| `atum:palm_planks` | wood | R3 | 74 / 2.9 / 2.2 |  | Atum 2 palms; light and flexible |
+| `atum:deadwood_planks` | wood | R3 | 88 / 3.4 / 2.3 |  | Atum 2 deadwood; dry and stiff |
+| `twilightforest:canopy_planks` | wood | R3 | 90 / 3.3 / 2.4 |  | Twilight Forest canopy trees; on Tetra's oak scale |
+| `twilightforest:twilight_oak_planks` | wood | R3 | 95 / 3.4 / 2.4 |  | Twilight Forest twilight oak, no gate but the portal; on Tetra's oak scale |
+| `aether:skyrootplank` | wood | R3 | 110 / 3.6 / 2.5 |  | the Aether's skyroot trees; on Tetra's oak scale |
+| `twilightforest:mangrove_planks` | wood | R3 | 125 / 4 / 2.7 |  | Twilight Forest mangrove, in the twilight swamp (behind the Lich) |
+| `twilightforest:dark_planks` | wood | R3 | 150 / 4.3 / 3.2 |  | Twilight Forest darkwood, in the dark forest (behind the Lich) |
+| `twilightforest:sort_planks` | wood | R3 (top) | 200 / 4.3 / 4.4 |  | Twilight Forest sorting tree, one of its rare magic trees |
+| `twilightforest:time_planks` | wood | R3 (top) | 210 / 4.4 / 4.4 |  | Twilight Forest tree of time, one of its rare magic trees |
+| `twilightforest:trans_planks` | wood | R3 (top) | 210 / 4.4 / 4.4 |  | Twilight Forest tree of transformation, one of its rare magic trees |
+| `twilightforest:mine_planks` | wood | R3 (top) | 230 / 4.7 / 5 |  | Twilight Forest miner's tree, one of its rare magic trees; the hardest of the four |
+| bismuth | metal | R4 | 1700 / 7 / 11 | vampiric=1 | NTM, 9 nuggets from reprocessed reactor waste (SILEX, PUREX); soft and precious; its own tools drain life -> vampiric |
+| endium | metal | R4 (low) | 1800 / 7 / 11 |  | Gany's End endium ore in End stone (15 veins of 7, y 20-119), furnace; Hardcore Ender Expansion's endium ingot shares the material (End too); its own tools are fast (12) but brittle |
+| bismuth bronze | metal | R4 (low) | 1800 / 7 / 9.6 |  | NTM crucible, 8 copper + 1 bismuth + flux -> 9; bismuth is the gate |
+| arsenic bronze | metal | R4 (low) | 1800 / 7.2 / 9.6 |  | NTM crucible, 8 copper + 1 arsenic + flux -> 9; arsenic from oily scrap + high-performance solvent in the ore acidizer |
+| tungsten carbide | metal | R4 (low) | 1800 / 7.8 / 11 |  | NTM pyrolysis oven, tungsten dust + 2000 mB syngas (the oven needs a bismoid circuit); the classic cutting-tool material: hard, fast, stiff |
+| knightmetal | metal | R4 (low) | 2000 / 7.6 / 9.8 | armorPenetration=15 | Twilight Forest goblin knight stronghold (behind the Naga and the Lich): 9 armor shards from its goblins and helmet crabs, smelted -> 1; no Minoshroom and no Knight Phantoms needed; TF's knightmetal hits armored targets harder -> armorPenetration |
+| melodic alloy | metal | R4 | 2000 / 7.3 / 10.2 |  | Ender IO Endergy alloy smelter, 1 end steel + 1 popped chorus fruit (the outer End) -> 1 |
+| saturnite | metal | R4 | 2100 / 7.6 / 10 |  | NTM rotary furnace, 4 high-speed steel dust + 1 copper dust + 250 mB reformate gas -> 2 (late oil chain) |
+| magnetized tungsten | metal | R4 (top) | 2400 / 8 / 10.4 |  | NTM blast furnace, 1 tungsten block + 1 schrabidium ingot -> 9 |
+| `hbm:ingot_starmetal` | metal | R4 (top) | 2500 / 8 / 11 | stun=10/2 | NTM blast furnace, 1 saturnite + 1 meteorite ingot; or rare meteorite loot; NTM's own 3000 uses / speed 20 / enchantability 100, its tools stun -> stun. Not Astral Sorcery's starmetal |
+| `ends_delight:dragon_tooth` | bone | R4 | 1900 / 7.4 / 9 |  | End's Delight, 3-6 per Ender Dragon; its own tier 1561 uses / 8 / 3.5 |
+| volcanic | gem | R4 (low) | 1900 / 7 / 10 |  | NTM volcanic gem, from diamond ore touched by volcanic lava (a fissure bomb or a volcano missile); its own tools are netherite level |
+| alexandrite | gem | R4 | 2000 / 7.2 / 9.8 | stabilizing=20 | NTM alexandrite ore, 1 vein of 3 in 100 chunks (y 10-14, iron pick); the prestige gem -> magic |
+| rad | gem | R4 (top) | 2200 / 7.4 / 10 | irradiated=2 | NTM radioactive gem, diamond ore touched by rad lava (after one nuke), or an exposure chamber (1 diamond + 1 muon) |
+| `quark:dragon_scale` | scale | R4 (top) (4) | 2200 / 5.6 / - |  | Quark, 1 per Ender Dragon from the second one on |
+| `twilightforest:alpha_fur` | skin | R4 (3) | 1400 / 4.5 / - | frostbite=1 | Twilight Forest, 6 per Alpha Yeti (behind the Naga and the Lich); its armor chills attackers -> frostbite |
+| `irons_spellbooks:dragonskin` | skin | R4 (3) | 1800 / 4.8 / - |  | Iron's Spells, 6-10 per Ender Dragon |
+| schrabidate | metal | R5 (low) | 3000 / 9 / 11.8 | irradiated=1 | NTM chemical plant, iron dust + schrabidic acid (about 1/8 schrabidium each, and a first charged pellet from a fusion reactor); radioactive -> irradiated |
+| fiery | metal | R5 (low) | 3050 / 9.1 / 12 |  | Twilight Forest, 1 iron ingot + 1 fiery blood (the Hydra, 7-10 a kill, behind the Naga, the Lich and the labyrinth's meef stroganoff) or 1 fiery tears (the Ur-Ghast's chest, 2-10); TF's own 1024 uses, harvest 4 |
+| pyrium | metal | R5 | 3400 / 9.4 / 12.5 |  | Iron's Spells, exactly 1 per vault of the Nether citadel; each vault takes a Decrepit Key, which only the fire boss Tyros drops (1 per kill) |
+| chainsteel | metal | R5 | 3600 / 9.4 / 11.5 |  | NTM, steel folded on a tier 3 (desh) anvil ten times over: 1024 steel + 1024 coal dust an ingot |
+| stellar alloy | metal | R5 (top) | 3700 / 9.6 / 13.5 | energized=2 | Ender IO Endergy alloy smelter, 1 nether star (the Wither) + 1 melodic alloy + 4 clay balls -> 2; Ender IO's last alloy, its own tools 5000 uses / 16 / 11; its energy upgrade pays the wear -> energized |
+| osmiridium | metal | R5 | 3700 / 9.6 / 13 |  | NTM, ore acidizer with 1000 mB schrabidic acid; or gold -> bismuth -> osmiridium with the Book of Lemegeton (2 schrabidium, 2 euphemium nuggets); the densest metal |
+| schrabidium | metal | R5 | 3700 / 9.8 / 14 | irradiated=2 | NTM, uranium ore turned into schrabidium ore by a nuclear blast (1 in 250) or by touching rad lava (20%, after one nuke), diamond pick, furnace; or an exposure chamber; its own 10,000 uses / speed 50 / enchantability 200, its tools irradiate -> irradiated |
+| combine steel | metal | R5 (top) | 3900 / 9.6 / 14 | vampiric=1 | NTM crucible, 2/3 magnetized tungsten + 1/3 Watz mud (a Watz reactor); its own 8500 uses / speed 40, its sword drains life -> vampiric |
+| dineutronium | metal | R5 (top) | 4000 / 10 / 13.5 |  | NTM, iron raised step by step with the Book of Lemegeton (2 schrabidium ingots, 2 euphemium nuggets, enchanted books); or an exposure chamber; matter of neutron density |
+| `pastel:pure_bloodstone` | gem | R5 | 3900 / 10.4 / 12.5 |  | Pastel pure bloodstone, grown in its late crystal machine; its own tools 10,000 uses / 11.5 / 7 / 1; hidden until its advancement, as every Pastel material |
+| euphemium | metal | R6 | 5500 / 12 / 15 | stabilizing=40 | NTM, 9 schrabidium ingots an ingot in the SOL blaster (a solinium core a shot), or reprocessed HES-326 fuel |
+| `thaumictinkerer:ichorium` | metal | R6 | 6000 / 12.5 / 15.5 | unbreaking=1 | Thaumic Tinkerer KAMI, 1 thaumium + 1 diamond + 3 ichor + 100 of each primal vis; 8 ichor = 1 nether star + a Nether and an End shard + 128 essentia, after nearly every Thaumcraft research; its own tools never break -> unbreaking |
+| electronium | metal | R6 | 6300 / 13.5 / 16.8 |  | NTM's last metal, 2 dineutronium + 2 charged pellets with the Book of Boxcars (8 pages + a balefire egg; the first pellet needs a fusion reactor) |
 
-Left without a row (no tools of their own and nothing Tetra-like about them): uranium, redstone alloy, construction
-alloy, crystalline pink slime, Create Encased chorium, Point Blank gunmetal, CBC Modern Warfare carbon steel and silicon. The
-Aether's item ids are read from its 1.7.10 registry names (`zaniteGemstone` -> `aether:zanitegemstone`); each row also lists the
-`zanite_gemstone` spelling, and the first id present names the material. Not checked in a running game.
+Left without a row: redstone alloy, construction alloy, crystalline pink slime, Create Encased chorium, cast iron, silicon, CBC Neo Warfare
+carbon steel (no recipe), NTM's isotopes, fuels and plastics, Pastel's bismuth crystal (route not priced), the Thaumcraft add-ons' wand
+cores and Astral Sorcery's rock crystal (each crystal has its own properties, which a Tetra material cannot show). Iron's Spells ships its own
+Tetra materials for the arcane ingot, hogskin, frozen bone, magic cloth and frosted helve; the generator leaves those items alone.
+
+Not settled, and not tested in a running game: Alfheim's kudzu vines can drop other mods' ingots (schrabidium, bismuth, titanium ...), which could
+make schrabidium R4; the Aether's, Atum's and NTM's item ids are read from their code; LOTR's alignment gates were not priced.
 
 ### Found in passing (not stats)
 
