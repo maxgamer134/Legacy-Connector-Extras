@@ -16,6 +16,9 @@ it is for are in your pack; with the master switch off the game is exactly as wi
 Put the Extras jar into the `mods` folder next to the Legacy Connector jar and start the game. Remove it again at any time; nothing in your worlds
 depends on it unless a feature below says so.
 
+The old loading screen is a separate jar, `legacyconnector-extras-loading-screen`, because NeoForge does not load a jar that provides an early window as a
+mod. To use it, put it into `mods` too and set `earlyWindowProvider = "legacyconnector"` in `config/fml.toml`; take that line out again before you remove the jar.
+
 ## Features
 
 Tetra materials for modern-style metals and gems and for a reviewed list of other materials are available so far; the rest is planned (see below). Every feature has its own switch

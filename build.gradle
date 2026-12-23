@@ -46,3 +46,33 @@ tasks.named('processResources') {
     inputs.properties props
     filesMatching('META-INF/neoforge.mods.toml') { expand(props) }
 }
+
+// FML loads a jar that provides one of these services before the mods and then does not load it as a mod
+// (net.neoforged.fml.loading.TransformerDiscovererConstants.SERVICES of FML 4.0.45): with the loading screen's service in it, no feature of the
+// Extras jar ran. The loading screen is therefore a jar of its own, and the Extras jar must not provide any of them.
+def earlyServices = ['cpw.mods.modlauncher.api.ITransformationService', 'net.neoforged.neoforgespi.locating.IModFileCandidateLocator',
+        'net.neoforged.neoforgespi.locating.IModFileReader', 'net.neoforged.neoforgespi.locating.IDependencyLocator',
+        'net.neoforged.neoforgespi.earlywindow.GraphicsBootstrapper', 'net.neoforged.neoforgespi.earlywindow.ImmediateWindowProvider']
+def loadingScreen = ['org/kylepitcock/legacyconnector/extras/earlywindow/**',
+        'META-INF/services/net.neoforged.neoforgespi.earlywindow.ImmediateWindowProvider']
+
+tasks.named('jar') {
+    exclude loadingScreen
+    doLast {
+        new java.util.zip.ZipFile(archiveFile.get().asFile).withCloseable { zip ->
+            earlyServices.each {
+                if (zip.getEntry('META-INF/services/' + it) != null) throw new GradleException("The Extras jar provides ${it}: FML would not load it as a mod")
+            }
+        }
+    }
+}
+
+tasks.register('loadingScreenJar', Jar) {
+    description = 'The optional 1.7.10/1.12.2-style loading screen (config/fml.toml, earlyWindowProvider = "legacyconnector")'
+    group = 'build'
+    archiveBaseName = 'legacyconnector-extras-loading-screen'
+    from(sourceSets.main.output) { include loadingScreen }
+    manifest { attributes 'Automatic-Module-Name': 'legacyconnector.extras.loadingscreen' }
+    includeEmptyDirs = false
+}
+tasks.named('assemble') { dependsOn 'loadingScreenJar' }
