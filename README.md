@@ -43,9 +43,10 @@ and is checked against this table by a unit test.
 | `thaumcraft_modern_aspects` | Gives Thaumcraft 4 aspects to blocks and items newer than Minecraft 1.7.10 (granite, amethyst, sculk, coral, weathered copper, other mods' blocks), so they can be scanned and melted down. What Thaumcraft or an add-on already gives stays as it is; items of 1.7.10 itself are not touched (only the smooth stone, sandstone and quartz blocks, which 1.7.10 had as double slabs, are). Base values are in `modern_aspects.txt` (Thaumcraft 6's own where it has the item), the rest follows from recipes. Tested in a game client: every item asked for its aspects, with 1.7.10 magic mods and alone, and again after `/reload`; not scanned or melted by hand. Needs a game restart. | Thaumcraft 4 (1.7.10) | on |
 | `pehkui_speedup` | Pehkui answers the scales it is asked for in every entity search from its cached value; the sizes stay the same. Needs a game restart. | Pehkui | on |
 | `sable_save_lock` | Sable ships are saved and loaded by one thread at a time. Without it the game froze after assembling a ship when an add-on saved ships on a thread of its own. Needs a game restart. | Sable | on |
+| `chromaticraft_pylon_tag` | ChromatiCraft's crystal pylons also accept the blocks of two block tags: `legacyconnector_extras:chromaticraft_pylon_stone` in place of its crystalline stone and `legacyconnector_extras:chromaticraft_pylon_rune` in place of the crystal runes. Both tags are empty until a data pack fills them, and pylons then work as in the original mod; natural pylons still generate with ChromatiCraft's own blocks. Needs a game restart. | ChromatiCraft | on |
 <!-- features:end -->
 
-**Status:** early. Every feature compiles and its unit tests pass, but only `thaumcraft_modern_aspects` has been tested in a game yet.
+**Status:** early. Every feature compiles and its unit tests pass, but only `thaumcraft_modern_aspects` and `chromaticraft_pylon_tag` have been tested in a game yet.
 
 Not available yet, and why: [docs/feasibility.md](docs/feasibility.md) says which features can live here, and [docs/api-requests.md](docs/api-requests.md) lists what Legacy Connector's addon API still has to offer.
 
