@@ -58,7 +58,7 @@ New phase boundary between DISCOVERED and REGISTERED; hook call `AddonHost.enter
 
 ## R4. Version twins as data
 
-Needed by: Ender IO and Tinkers smeltery merges, hiding the older of two items from recipe viewers.
+Needed by: hiding the older of two items from recipe viewers. (The Ender IO and Tinkers smeltery merges use `version_twins`.)
 
 ```java
 public final class LegacyTwins {

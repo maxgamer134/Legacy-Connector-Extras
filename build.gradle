@@ -11,6 +11,22 @@ java.toolchain.languageVersion = JavaLanguageVersion.of(21)
 repositories {
     mavenLocal()
     mavenCentral()
+    exclusiveContent {
+        forRepository { maven { url = 'https://api.modrinth.com/maven' } }
+        filter { includeGroup 'maven.modrinth' }
+    }
+}
+
+configurations {
+    sableCompile { canBeConsumed = false; canBeResolved = true }
+}
+
+// Sable's classes implement interfaces of a library it ships only inside its jar (META-INF/jarjar)
+tasks.register('extractSableCompanion', Copy) {
+    from({ zipTree(configurations.sableCompile.singleFile).matching { include 'META-INF/jarjar/sable-companion-common-*.jar' } })
+    into layout.buildDirectory.dir('compat-libs')
+    eachFile { path = 'sable-companion-common.jar' }
+    includeEmptyDirs = false
 }
 
 neoForge {
@@ -26,6 +42,11 @@ dependencies {
 
     def loader = project.findProperty('legacyLoaderJar') // Used for EarlyWindow: found in loader/build/libs/, built by apiJar.
     compileOnly loader ? files(loader) : fileTree(dir: 'libs', include: 'legacyconnector-loader-*.jar', exclude: '*-sources.jar')
+    // Optional mods the mixins of pehkui_speedup and sable_save_lock name; never bundled
+    compileOnly('maven.modrinth:pehkui:3.8.3+1.21-neoforge') { transitive = false }
+    sableCompile('maven.modrinth:T9PomCSv:fg9dTRz9') { transitive = false } // Sable 2.0.6 for 1.21.1
+    compileOnly('maven.modrinth:T9PomCSv:fg9dTRz9') { transitive = false }
+    compileOnly files(layout.buildDirectory.file('compat-libs/sable-companion-common.jar')).builtBy('extractSableCompanion')
     // the feature classes load Gson and SLF4J (both come with Minecraft at runtime); table tests use Gson
     testImplementation 'com.google.code.gson:gson:2.10.1'
     // PortPatcherTest and PublicApiOnlyTest read the compiled classes with ASM; the patchers run in the tests and implement the API's

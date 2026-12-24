@@ -18,7 +18,12 @@ public final class MachineHub {
         // the first registered machine's recipe wins for an input both have
         Crushing.MACHINES.add(new ThermalPulverizer());
         Crushing.MACHINES.add(new RotaryGrinder());
+        Crushing.MACHINES.add(new EnderIOSagMill(false));
+        Crushing.MACHINES.add(new EnderIOSagMill(true));
         Alloying.MACHINES.add(new ThermalSmelter());
+        Alloying.MACHINES.add(new EnderIOAlloySmelter(false));
+        Alloying.MACHINES.add(new EnderIOAlloySmelter(true));
+        Alloying.MACHINES.add(new TinkersSmeltery());
     }
 
     /** Once per launch, whichever feature asks first. */

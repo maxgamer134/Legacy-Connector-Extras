@@ -5,7 +5,10 @@ import net.neoforged.fml.ModList;
 
 /** The registry of all features. Add a new feature here (and to the README table); {@code FeatureRegistryTest} checks both. */
 public final class Features {
-    /** All features, in README order.  */
+    /**
+     * All features, in README order, which is also the order they run in: a mod's two versions are paired first ({@code version_twins}), then its machines
+     * are merged, then the machines of different mods learn from each other ({@code machine_recipes}).
+     */
     public static final List<ExtrasFeature> ALL = List.of(
             new org.kylebeep.legacyconnector.extras.tetra.TetraMaterialsFeature(),
             new org.kylebeep.legacyconnector.extras.tetra.TetraExtraMaterialsFeature(),
@@ -13,12 +16,16 @@ public final class Features {
             new org.kylebeep.legacyconnector.extras.tetra.cloaks.TetraCloaksFeature(),
             new org.kylebeep.legacyconnector.extras.tetra.TetraModelTypesFeature(),
             new org.kylebeep.legacyconnector.extras.tinkers.TinkersMetalsFeature(),
+            new org.kylebeep.legacyconnector.extras.twins.VersionTwinsFeature(),
+            new org.kylebeep.legacyconnector.extras.enderio.EnderIOMergeFeature(),
+            new org.kylebeep.legacyconnector.extras.smeltery.SmelteryMergeFeature(),
             new org.kylebeep.legacyconnector.extras.machines.MachineRecipesFeature(),
             new org.kylebeep.legacyconnector.extras.create.CreateMachineRecipesFeature(),
-            new org.kylebeep.legacyconnector.extras.twins.VersionTwinsFeature(),
             new org.kylebeep.legacyconnector.extras.ports.PortFixesFeature(),
             new org.kylebeep.legacyconnector.extras.thaumcraft.ThaumcraftMergeFeature(),
-            new org.kylebeep.legacyconnector.extras.thaumcraft.ModernAspectsFeature());
+            new org.kylebeep.legacyconnector.extras.thaumcraft.ModernAspectsFeature(),
+            new org.kylebeep.legacyconnector.extras.pehkui.PehkuiSpeedupFeature(),
+            new org.kylebeep.legacyconnector.extras.sable.SableSaveLockFeature());
 
     private Features() {}
 

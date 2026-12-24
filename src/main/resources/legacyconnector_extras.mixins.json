@@ -3,8 +3,13 @@
   "minVersion": "0.8",
   "package": "org.kylebeep.legacyconnector.extras.mixin",
   "compatibilityLevel": "JAVA_21",
+  "plugin": "org.kylebeep.legacyconnector.extras.MixinGate",
   "mixins": [
-    "ItemStackEnergyDurabilityMixin"
+    "ItemStackEnergyDurabilityMixin",
+    "PehkuiEntityMixin",
+    "PehkuiInteractionBoxMixin",
+    "PehkuiScaleDataMixin",
+    "SableStorageLockMixin"
   ],
   "client": [
     "TetraMagicCapacityCloakMixin",
