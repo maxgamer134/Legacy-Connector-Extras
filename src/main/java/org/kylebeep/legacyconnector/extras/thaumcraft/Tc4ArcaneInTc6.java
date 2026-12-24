@@ -36,7 +36,7 @@ public final class Tc4ArcaneInTc6 {
     /** Research key of a stand-in recipe: its research was TC4's, already checked. */
     static final String MARKER = "legacyconnector:thaumcraft4";
     /** Package prefixes a side-by-side Thaumcraft 4 may have (relocated, or not when the 1.12.2 copy was the one relocated). */
-    private static final String[] PREFIXES = {"legacyconnector_relocated.sbs_1_7_10.", ""};
+    private static final String[] PREFIXES = org.kylebeep.legacyconnector.extras.legacy.SideBySide.olderPrefixes();
 
     private static final Map<Class<?>, Method> OWN = new ConcurrentHashMap<>();
     private static volatile Tc4 tc4;

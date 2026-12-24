@@ -41,7 +41,20 @@ public final class SideBySide {
      * (one version keeps the plain name, so a moved copy comes first), and a whole library that clashes with another copy to {@code sbs_<version>}.
      */
     static List<String> names(String version, String name) {
-        return List.of("legacyconnector_relocated.v" + version + "." + name, "legacyconnector_relocated.sbs_" + version + "." + name, name);
+        return java.util.Arrays.stream(prefixes(version)).map(p -> p + name).toList();
+    }
+
+    /** The package prefixes behind {@link #names}, for code that takes several classes from the same place. */
+    private static String[] prefixes(String version) {
+        return new String[] {"legacyconnector_relocated.v" + version + ".", "legacyconnector_relocated.sbs_" + version + ".", ""};
+    }
+
+    public static String[] olderPrefixes() {
+        return prefixes("1_7_10");
+    }
+
+    public static String[] newerPrefixes() {
+        return prefixes("1_12_2");
     }
 
     private static Class<?> find(String version, String name) {

@@ -81,7 +81,7 @@ public final class Tc4ModernAspects {
     // ------------------------------------------------------------------ base values
 
     static void register() {
-        for (String prefix : new String[] {"legacyconnector_relocated.sbs_1_7_10.", ""}) {
+        for (String prefix : org.kylebeep.legacyconnector.extras.legacy.SideBySide.olderPrefixes()) {
             Class<?> api = find(prefix + "thaumcraft.api.ThaumcraftApi");
             if (api == null || Arrays.stream(api.getFields()).noneMatch(f -> f.getName().equals("objectTags"))) continue; // Thaumcraft 6 keeps them elsewhere
             register(api, find(prefix + "thaumcraft.api.aspects.Aspect"), find(prefix + "thaumcraft.api.aspects.AspectList"));

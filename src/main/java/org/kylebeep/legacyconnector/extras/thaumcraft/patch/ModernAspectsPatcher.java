@@ -41,7 +41,7 @@ public final class ModernAspectsPatcher implements LegacyClassPatcher {
 
     @Override
     public Set<String> targets(String minecraftVersion) {
-        return on && "1.7.10".equals(minecraftVersion) ? Set.of(NAME, "legacyconnector_relocated/sbs_1_7_10/" + NAME) : Set.of();
+        return on && "1.7.10".equals(minecraftVersion) ? Set.of(NAME, "legacyconnector_relocated/v1_7_10/" + NAME, "legacyconnector_relocated/sbs_1_7_10/" + NAME) : Set.of();
     }
 
     @Override

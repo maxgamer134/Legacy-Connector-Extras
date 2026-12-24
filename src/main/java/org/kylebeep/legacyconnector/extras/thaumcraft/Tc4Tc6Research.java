@@ -49,8 +49,8 @@ public final class Tc4Tc6Research {
     /** Legacy class names (the same in 1.7.10 and 1.12.2). */
     private static final String STACK = "net.minecraft.item.ItemStack";
     private static final String LOCATION = "net.minecraft.util.ResourceLocation";
-    private static final String[] OLD = {"legacyconnector_relocated.sbs_1_7_10.", ""};
-    private static final String[] NEW = {"", "legacyconnector_relocated.sbs_1_12_2."};
+    private static final String[] OLD = org.kylebeep.legacyconnector.extras.legacy.SideBySide.olderPrefixes();
+    private static final String[] NEW = org.kylebeep.legacyconnector.extras.legacy.SideBySide.newerPrefixes();
     /** TC4 category -> TC6 category of the same field (both directions). */
     private static final Map<String, String> TO6 = Map.of("BASICS", "BASICS", "THAUMATURGY", "AUROMANCY", "ALCHEMY", "ALCHEMY",
             "ARTIFICE", "ARTIFICE", "GOLEMANCY", "GOLEMANCY", "ELDRITCH", "ELDRITCH");
@@ -282,8 +282,11 @@ public final class Tc4Tc6Research {
             manager = c("thaumcraft.common.lib.research.ResearchManager");
         }
 
+        /** Looked up one by one: only a package both Thaumcrafts have is moved, the others keep their names. */
         Class<?> c(String name) throws ClassNotFoundException {
-            return Class.forName(p + name, true, loader);
+            Class<?> found = org.kylebeep.legacyconnector.extras.legacy.SideBySide.older(name);
+            if (found == null) throw new ClassNotFoundException(name);
+            return found;
         }
 
         @SuppressWarnings("unchecked")
@@ -503,8 +506,11 @@ public final class Tc4Tc6Research {
             native6.addAll(categories().keySet());
         }
 
+        /** Looked up one by one: only a package both Thaumcrafts have is moved, the others keep their names. */
         Class<?> c(String name) throws ClassNotFoundException {
-            return Class.forName(p + name, true, loader);
+            Class<?> found = org.kylebeep.legacyconnector.extras.legacy.SideBySide.newer(name);
+            if (found == null) throw new ClassNotFoundException(name);
+            return found;
         }
 
         @SuppressWarnings("unchecked")

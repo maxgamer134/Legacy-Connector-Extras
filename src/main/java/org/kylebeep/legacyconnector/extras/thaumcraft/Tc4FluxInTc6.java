@@ -27,8 +27,8 @@ import org.slf4j.LoggerFactory;
  */
 public final class Tc4FluxInTc6 {
     private static final Logger LOG = LoggerFactory.getLogger("LegacyConnector/ThaumcraftFlux");
-    private static final String[] OLD = {"legacyconnector_relocated.sbs_1_7_10.", ""};
-    private static final String[] NEW = {"", "legacyconnector_relocated.sbs_1_12_2."};
+    private static final String[] OLD = org.kylebeep.legacyconnector.extras.legacy.SideBySide.olderPrefixes();
+    private static final String[] NEW = org.kylebeep.legacyconnector.extras.legacy.SideBySide.newerPrefixes();
     private static volatile Method pollute;
     private static volatile Method drain;
 

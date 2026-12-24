@@ -21,7 +21,7 @@ import org.slf4j.LoggerFactory;
  */
 public final class Tc4WarpInTc6 {
     private static final Logger LOG = LoggerFactory.getLogger("LegacyConnector/ThaumcraftWarp");
-    private static final String[] PREFIXES = {"", "legacyconnector_relocated.sbs_1_12_2."};
+    private static final String[] PREFIXES = org.kylebeep.legacyconnector.extras.legacy.SideBySide.newerPrefixes();
     private static volatile Tc6 tc6;
     private static volatile boolean tc6Missing;
 

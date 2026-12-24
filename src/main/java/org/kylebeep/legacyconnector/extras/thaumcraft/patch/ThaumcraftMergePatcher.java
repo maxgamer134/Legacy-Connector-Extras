@@ -20,7 +20,8 @@ import org.objectweb.asm.tree.ClassNode;
  */
 public final class ThaumcraftMergePatcher implements LegacyClassPatcher {
     /** Packages a side-by-side copy of a clashing library is moved under (both Thaumcrafts' {@code thaumcraft/...} packages clash). */
-    private static final String[] RELOCATED = {"", "legacyconnector_relocated/sbs_1_7_10/", "legacyconnector_relocated/sbs_1_12_2/"};
+    private static final String[] RELOCATED = {"", "legacyconnector_relocated/v1_7_10/", "legacyconnector_relocated/v1_12_2/",
+            "legacyconnector_relocated/sbs_1_7_10/", "legacyconnector_relocated/sbs_1_12_2/"};
     private static final List<String> OLD = List.of("thaumcraft/common/tiles/TileFluxScrubber", "thaumcraft/common/lib/research/PlayerKnowledge",
             "thaumcraft/common/lib/research/ResearchManager");
     private static final List<String> NEW = List.of("thaumcraft/common/container/ContainerArcaneWorkbench",
