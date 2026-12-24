@@ -31,6 +31,7 @@ class PortPatcherTest {
     private static final String PATCH = "org/kylebeep/legacyconnector/extras/ports/patch/";
     /** Every package that runs in the loader's class loader (the class patchers and what they share). */
     private static final List<String> LOADER_SIDE = List.of(PATCH, "org/kylebeep/legacyconnector/extras/thaumcraft/patch/",
+            "org/kylebeep/legacyconnector/extras/chromaticraft/patch/",
             "org/kylebeep/legacyconnector/extras/patching/");
 
     /** The patch packages run in Legacy Connector's loader class loader: only the JDK, ASM, the loader API and each other. */

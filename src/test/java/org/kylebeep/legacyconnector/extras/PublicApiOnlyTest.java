@@ -29,7 +29,7 @@ import org.objectweb.asm.commons.Remapper;
 class PublicApiOnlyTest {
     private static final String EXTRAS = "org/kylebeep/legacyconnector/extras/";
     /** The packages of these features (and what they share), each with everything below it. */
-    private static final List<String> PACKAGES = List.of("twins/", "ports/", "thaumcraft/", "patching/", "legacy/");
+    private static final List<String> PACKAGES = List.of("twins/", "ports/", "thaumcraft/", "chromaticraft/", "patching/", "legacy/");
 
     /** The service file is found by the API class's full name: under another one Legacy Connector loads the jar and applies no patch at all. */
     @Test
@@ -37,7 +37,7 @@ class PublicApiOnlyTest {
         Set<String> found = new TreeSet<>();
         java.util.ServiceLoader.load(org.kylebeep.legacyconnector.api.loader.LegacyClassPatcher.class).stream()
                 .forEach(p -> found.add(p.type().getSimpleName()));
-        assertTrue(found.containsAll(Set.of("PortPatcher", "ThaumcraftMergePatcher", "ModernAspectsPatcher")), "found: " + found);
+        assertTrue(found.containsAll(Set.of("PortPatcher", "ThaumcraftMergePatcher", "ModernAspectsPatcher", "PylonTagPatcher")), "found: " + found);
     }
 
     @Test

@@ -18,7 +18,8 @@ public final class Features {
             new org.kylebeep.legacyconnector.extras.twins.VersionTwinsFeature(),
             new org.kylebeep.legacyconnector.extras.ports.PortFixesFeature(),
             new org.kylebeep.legacyconnector.extras.thaumcraft.ThaumcraftMergeFeature(),
-            new org.kylebeep.legacyconnector.extras.thaumcraft.ModernAspectsFeature());
+            new org.kylebeep.legacyconnector.extras.thaumcraft.ModernAspectsFeature(),
+            new org.kylebeep.legacyconnector.extras.chromaticraft.PylonTagFeature());
 
     private Features() {}
 
