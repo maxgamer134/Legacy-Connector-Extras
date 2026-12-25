@@ -22,10 +22,30 @@ public final class ExtrasConfig {
             FEATURES.put(f.key(), b.comment(f.description() + mods + restart).define(f.key(), f.defaultEnabled()));
         }
         b.pop();
+        b.push("options");
+        for (ExtrasFeature f : Features.ALL) {
+            b.push(f.key());
+            f.defineOptions(b);
+            b.pop();
+        }
+        b.pop();
         SPEC = b.build();
     }
 
     private ExtrasConfig() {}
+
+    /**
+     * A boolean option of a feature ({@code options.<feature>.<name>}), or {@code fallback} before the config is loaded (legacy mods' static
+     * initializers can run that early) or when the option does not exist.
+     */
+    public static boolean option(String feature, String name, boolean fallback) {
+        try {
+            Object v = SPEC.getValues().get(java.util.List.of("options", feature, name));
+            return v instanceof ModConfigSpec.BooleanValue bool ? bool.get() : fallback;
+        } catch (IllegalStateException e) {
+            return fallback;
+        }
+    }
 
     /** The feature's own switch (not the master switch, not the required mods: see {@link Features#active}). */
     public static boolean enabled(ExtrasFeature feature) {

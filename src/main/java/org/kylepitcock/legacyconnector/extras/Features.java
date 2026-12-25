@@ -14,7 +14,10 @@ public final class Features {
             new org.kylepitcock.legacyconnector.extras.tetra.TetraModelTypesFeature(),
             new org.kylepitcock.legacyconnector.extras.tinkers.TinkersMetalsFeature(),
             new org.kylepitcock.legacyconnector.extras.machines.MachineRecipesFeature(),
-            new org.kylepitcock.legacyconnector.extras.create.CreateMachineRecipesFeature());
+            new org.kylepitcock.legacyconnector.extras.create.CreateMachineRecipesFeature(),
+            new org.kylepitcock.legacyconnector.extras.twins.VersionTwinsFeature(),
+            new org.kylepitcock.legacyconnector.extras.ports.PortFixesFeature(),
+            new org.kylepitcock.legacyconnector.extras.thaumcraft.ThaumcraftMergeFeature());
 
     private Features() {}
 

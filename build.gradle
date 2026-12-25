@@ -28,6 +28,11 @@ dependencies {
     compileOnly loader ? files(loader) : fileTree(dir: 'libs', include: 'legacyconnector-loader-*.jar', exclude: '*-sources.jar')
     // the feature classes load Gson and SLF4J (both come with Minecraft at runtime); table tests use Gson
     testImplementation 'com.google.code.gson:gson:2.10.1'
+    // PortPatcherTest and PublicApiOnlyTest read the compiled classes with ASM; the patchers run in the tests and implement the API's
+    // LegacyClassPatcher (api.loader), so the API jar is on the test classpath too
+    testImplementation 'org.ow2.asm:asm-tree:9.7.1'
+    testImplementation 'org.ow2.asm:asm-commons:9.7.1'
+    testImplementation api ? files(api) : fileTree(dir: 'libs', include: 'legacyconnector-api-*.jar', exclude: '*-sources.jar')
     testRuntimeOnly 'org.slf4j:slf4j-api:2.0.9'
     testImplementation platform('org.junit:junit-bom:5.11.4')
     testImplementation 'org.junit.jupiter:junit-jupiter'
