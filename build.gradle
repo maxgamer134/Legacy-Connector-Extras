@@ -4,7 +4,7 @@ plugins {
 }
 
 version = project.mod_version
-group = 'org.kylepitcock.legacyconnector.extras'
+group = 'org.kylebeep.legacyconnector.extras'
 base { archivesName = 'legacyconnector-extras' }
 java.toolchain.languageVersion = JavaLanguageVersion.of(21)
 
