@@ -79,7 +79,7 @@ layer's `TetraTraits` and `EnergizedTools`). Levels add up over every part made 
 | smiting | +1.5 damage per level to the undead | 1 |
 | vampiric | heals 5% of damage dealt per level, at most a heart per level | 1 |
 | regenerating | repairs level points on a quarter of the ticks while held and not swinging | 1 |
-| stonebound / jagged | Tinkers' formula: 2 ln(damage taken / 72 + 1) per level; with durability off, as if half worn | 1 |
+| stonebound / jagged | Tinkers' formula: 2 ln(uses / 72 + 1) per level, with the uses Tetra counts since the last honing instead of the damage | 1 |
 | energized | holds Forge Energy, spent instead of durability | 1 (gelid enderium and rod: 2) |
 
 **Source traits.** An effect is given only where the source mod's own trait description matches a Tetra effect. A trait
@@ -257,7 +257,8 @@ value between theirs. The bands describe the rank, not a limit; "was / now" figu
 durability, three times that for a later level, so a 100,000-use part would have needed 50,270 uses. Durability now counts up to 2,500 there (at
 most 1,520 uses for the first level with Tetra's default config); Tetra's own parts stay below that and are unchanged. Honing, and the uses
 counted while mining and fighting, never depended on wear. With durability switched off (`minecraft:unbreakable`), a tool's uses on blocks count
-too, and Stonebound and Jagged work as if the tool were half worn.
+too. Stonebound and Jagged grow with the uses Tetra itself counts towards the next honing, not with damage, so they work whatever switches
+durability off; honing the tool, not repairing it, starts them again.
 
 Electronium has no tools in Nuclear Tech: its 100,000 / 60 / 100 is our own placement, above dineutronium (which it is made of) and euphemium.
 

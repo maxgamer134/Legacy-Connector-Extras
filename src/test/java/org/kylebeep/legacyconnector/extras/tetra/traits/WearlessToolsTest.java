@@ -4,7 +4,7 @@ import static org.junit.jupiter.api.Assertions.assertEquals;
 
 import org.junit.jupiter.api.Test;
 
-/** Never-breaking tools settle in reach, ordinary ones as before, and wear traits work with durability off. */
+/** Never-breaking tools settle in reach, ordinary ones as before, and wear traits follow the uses Tetra counts. */
 class WearlessToolsTest {
     @Test
     void settlingCountsDurabilityUpToTheCap() {
@@ -15,10 +15,13 @@ class WearlessToolsTest {
     }
 
     @Test
-    void wearTraitsCountAsHalfWornWithoutDurability() {
-        assertEquals(300, WearlessTools.wear(true, 300, 1_000));
-        assertEquals(0, WearlessTools.wear(true, 0, 1_000));
-        assertEquals(500, WearlessTools.wear(false, 0, 1_000));
-        assertEquals(0, WearlessTools.wear(false, 0, 0));
+    void wearTraitsFollowTetrasOwnCount() {
+        assertEquals(0, WearlessTools.uses(400, 400, false), "fresh or just honed");
+        assertEquals(150, WearlessTools.uses(400, 250, false));
+        assertEquals(400, WearlessTools.uses(400, -3, true), "ready to be honed");
+        assertEquals(0, WearlessTools.uses(300, 400, false), "a cheaper part lowered the limit");
+        assertEquals(150, WearlessTools.wear(150, 0), "no damage needed");
+        assertEquals(0, WearlessTools.wear(0, 900), "the count wins over the damage");
+        assertEquals(900, WearlessTools.wear(-1, 900), "Tetra counts nothing: the damage");
     }
 }

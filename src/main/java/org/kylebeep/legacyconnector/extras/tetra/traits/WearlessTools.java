@@ -9,7 +9,8 @@ import net.minecraft.world.item.ItemStack;
  * <li>Settling: Tetra asks for 270 uses plus half the part's durability, three times that for each later level. A part of 100,000 uses would
  * need 50,270. Durability counts up to {@value #SETTLE_DURABILITY} here, above any part of Tetra's own materials, so those are unchanged.</li>
  * <li>Block interactions with a tool (prying, hammering) count as uses also when the tool takes no damage.</li>
- * <li>Stonebound and Jagged grow with wear; a tool that cannot wear has them as if half worn.</li>
+ * <li>Stonebound and Jagged grow with the uses Tetra itself counts towards the next honing ({@link TetraTraits#uses}), not with damage: they
+ * work whatever switches durability off, and start again when the tool is honed.</li>
  * </ul>
  * Honing and the uses counted while mining and fighting never depended on wear in Tetra.
  */
@@ -35,8 +36,13 @@ public final class WearlessTools {
         return damageable || active && TetraTraits.modular(stack);
     }
 
-    /** The damage Stonebound and Jagged are computed from. */
-    static int wear(boolean damageable, int damage, int maxDamage) {
-        return Math.max(0, damageable ? damage : maxDamage / 2);
+    /** Uses since the last honing, from Tetra's countdown ({@code left} of {@code limit}; a tool ready to be honed stays at the limit). */
+    static int uses(int limit, int left, boolean honeable) {
+        return honeable ? Math.max(0, limit) : Math.max(0, Math.min(limit, limit - left));
+    }
+
+    /** What Stonebound and Jagged grow with: Tetra's own count, or the damage where Tetra counts nothing ({@code uses} below 0). */
+    static int wear(int uses, int damage) {
+        return Math.max(0, uses >= 0 ? uses : damage);
     }
 }

@@ -3,9 +3,11 @@
  */
 package org.kylebeep.legacyconnector.extras.tetra.traits;
 
+import java.lang.reflect.Field;
 import java.lang.reflect.Method;
 import java.util.Map;
 import java.util.concurrent.ConcurrentHashMap;
+import java.util.function.Supplier;
 import net.minecraft.ChatFormatting;
 import net.minecraft.network.chat.Component;
 import net.minecraft.tags.EntityTypeTags;
@@ -39,8 +41,8 @@ import org.slf4j.LoggerFactory;
  * <li>Frostbite, Irradiated: Slowness or Wither on the struck target.</li>
  * <li>Smiting: 1.5 extra damage per level to undead.</li>
  * <li>Vampiric: heals the wielder 5% of the damage dealt per level, at most a heart per level.</li>
- * <li>Stonebound and Jagged (Tinkers' material traits, Tinkers' own formula): a bonus of 2 ln(damage taken / 72 + 1) per level;
- * Stonebound adds it to mining speed and takes it from attack damage, Jagged the other way round. With durability off the tool counts as half worn ({@link WearlessTools}).</li>
+ * <li>Stonebound and Jagged (Tinkers' material traits, Tinkers' own formula): a bonus of 2 ln(uses / 72 + 1) per level;
+ * Stonebound adds it to mining speed and takes it from attack damage, Jagged the other way round. Uses are Tetra's own count since the last honing ({@link WearlessTools}).</li>
  * <li>Regenerating: while held and not swinging, a quarter of the ticks repair one point per level.</li>
  * <li>Prosperous: Fortune and Looting of its level (at most V), as the mods that give it do (Chromastone, steeleaf).</li>
  * </ul>
@@ -52,6 +54,11 @@ public final class TetraTraits {
     private static Class<?> modular;
     private static Method effectLevel;
     private static Method effectGet;
+    private static Field progression;
+    private static Method canHone;
+    private static Method honingLeft;
+    private static Method honeable;
+    private static Method honingLimit;
     private static final Map<String, Object> EFFECTS = new ConcurrentHashMap<>();
     private static boolean installed;
 
@@ -67,6 +74,7 @@ public final class TetraTraits {
             effectGet = itemEffect.getMethod("get", String.class);
             effectLevel = mod.getMethod("getEffectLevel", ItemStack.class, itemEffect);
             modular = mod;
+            resolveUses(mod);
             return true;
         } catch (ReflectiveOperationException | RuntimeException | LinkageError e) {
             LOG.warn("Tetra effect lookup unavailable: {}", e.toString());
@@ -99,6 +107,33 @@ public final class TetraTraits {
         }
     }
 
+    /** Tetra's own count of uses since the last honing, which does not depend on damage; -1 where Tetra counts none (progression off, item not honeable). */
+    static int uses(ItemStack stack) {
+        if (honingLimit == null) return -1;
+        try {
+            Item item = stack.getItem();
+            if (!((Supplier<?>) progression.get(null)).get().equals(true) || !(Boolean) canHone.invoke(item, stack)) return -1;
+            return WearlessTools.uses((Integer) honingLimit.invoke(item, stack), (Integer) honingLeft.invoke(item, stack),
+                    (Boolean) honeable.invoke(null, stack));
+        } catch (ReflectiveOperationException | RuntimeException e) {
+            return -1;
+        }
+    }
+
+    /** Tetra's honing counter; without it (another Tetra version) the wear traits follow the damage. */
+    private static void resolveUses(Class<?> mod) {
+        try {
+            Class<?> config = TetraClasses.find("se.mickelus.tetra.ConfigHandler").orElseThrow(ClassNotFoundException::new);
+            progression = config.getField("moduleProgression");
+            canHone = mod.getMethod("canGainHoneProgress", ItemStack.class);
+            honingLeft = mod.getMethod("getHoningProgress", ItemStack.class);
+            honeable = mod.getMethod("isHoneable", ItemStack.class);
+            honingLimit = mod.getMethod("getHoningLimit", ItemStack.class);
+        } catch (ReflectiveOperationException | LinkageError e) {
+            LOG.warn("Tetra honing counter unavailable, Stonebound and Jagged follow the damage: {}", e.toString());
+        }
+    }
+
     /** The trait events, once. */
     static synchronized void install() {
         if (installed || !resolve()) return;
@@ -119,12 +154,12 @@ public final class TetraTraits {
         return modular(weapon) ? weapon : ItemStack.EMPTY;
     }
 
-    /** Tinkers' calcStoneboundBonus: 2 ln(damage / 72 + 1) times the stonebound level (jagged counts negative). */
+    /** Tinkers' calcStoneboundBonus: 2 ln(uses / 72 + 1) times the stonebound level (jagged counts negative). */
     private static float shoddy(ItemStack stack) {
         if (!modular(stack)) return 0.0F;
         int level = level(stack, OwnEffects.STONEBOUND) - level(stack, OwnEffects.JAGGED);
         if (level == 0) return 0.0F;
-        int wear = WearlessTools.wear(stack.isDamageableItem(), stack.getDamageValue(), stack.getMaxDamage());
+        int wear = WearlessTools.wear(uses(stack), stack.getDamageValue());
         return (float) (2.0 * Math.log(wear / 72.0 + 1.0)) * level;
     }
 
