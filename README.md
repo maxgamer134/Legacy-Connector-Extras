@@ -44,9 +44,10 @@ and is checked against this table by a unit test.
 | `pehkui_speedup` | Pehkui answers the scales it is asked for in every entity search from its cached value; the sizes stay the same. Needs a game restart. | Pehkui | on |
 | `sable_save_lock` | Sable ships are saved and loaded by one thread at a time. Without it the game froze after assembling a ship when an add-on saved ships on a thread of its own. Needs a game restart. | Sable | on |
 | `chromaticraft_pylon_tag` | ChromatiCraft's crystal pylons also accept the blocks of two block tags: `legacyconnector_extras:chromaticraft_pylon_stone` in place of its crystalline stone and `legacyconnector_extras:chromaticraft_pylon_rune` in place of the crystal runes. Both tags are empty until a data pack fills them, and pylons then work as in the original mod; natural pylons still generate with ChromatiCraft's own blocks. Needs a game restart. | ChromatiCraft | on |
+| `witchery_gentle_town_wall` | The wall around Witchery's villages climbs hills in longer level pieces: its top takes the straightest way over the land that leaves the wall 6 to 12 blocks high (at least the mod's 9 at the gates) instead of following every bump. Steep slopes still give a stepped wall, flat land gets the mod's own, and walls that stand already do not change. Meant for a Legacy Connector whose walls follow the land (newer than 0.6.2); before that the wall still begins at the height of the village's middle. Needs a game restart. | Witchery (1.7.10) | on |
 <!-- features:end -->
 
-**Status:** early. Every feature compiles and its unit tests pass, but only `thaumcraft_modern_aspects` and `chromaticraft_pylon_tag` have been tested in a game yet.
+**Status:** early. Every feature compiles and its unit tests pass, but only `thaumcraft_modern_aspects`, `chromaticraft_pylon_tag` and `witchery_gentle_town_wall` have been tested in a game yet.
 
 Not available yet, and why: [docs/feasibility.md](docs/feasibility.md) says which features can live here, and [docs/api-requests.md](docs/api-requests.md) lists what Legacy Connector's addon API still has to offer.
 
