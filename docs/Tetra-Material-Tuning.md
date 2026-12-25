@@ -79,7 +79,7 @@ layer's `TetraTraits` and `EnergizedTools`). Levels add up over every part made 
 | smiting | +1.5 damage per level to the undead | 1 |
 | vampiric | heals 5% of damage dealt per level, at most a heart per level | 1 |
 | regenerating | repairs level points on a quarter of the ticks while held and not swinging | 1 |
-| stonebound / jagged | Tinkers' formula: 2 ln(damage taken / 72 + 1) per level | 1 |
+| stonebound / jagged | Tinkers' formula: 2 ln(damage taken / 72 + 1) per level; with durability off, as if half worn | 1 |
 | energized | holds Forge Energy, spent instead of durability | 1 (gelid enderium and rod: 2) |
 
 **Source traits.** An effect is given only where the source mod's own trait description matches a Tetra effect. A trait
@@ -252,6 +252,14 @@ From R4 up no material is weaker than its rank's bands above, however weak its o
 without tools of their own keep the bands, or for Nuclear Tech's late metals sit between their neighbours. Several mods with the same metal: a
 value between theirs. The bands describe the rank, not a limit; "was / now" figures further down show the balance before this change.
 `maxed_forge_hammer` is never used for a tier or a requirement.
+
+**Tools that never wear out still progress** (feature `tetra_traits`, `WearlessTools`). Tetra lets a part settle after 270 uses plus half its
+durability, three times that for a later level, so a 100,000-use part would have needed 50,270 uses. Durability now counts up to 2,500 there (at
+most 1,520 uses for the first level with Tetra's default config); Tetra's own parts stay below that and are unchanged. Honing, and the uses
+counted while mining and fighting, never depended on wear. With durability switched off (`minecraft:unbreakable`), a tool's uses on blocks count
+too, and Stonebound and Jagged work as if the tool were half worn.
+
+Electronium has no tools in Nuclear Tech: its 100,000 / 60 / 100 is our own placement, above dineutronium (which it is made of) and euphemium.
 
 **What each number really does** (read from Tetra's module files, `data/tetra/modules`), so a better material is better everywhere:
 

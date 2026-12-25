@@ -22,7 +22,7 @@ public final class TetraTraitsFeature implements ExtrasFeature {
 
     @Override
     public String description() {
-        return "Extras' own Tetra effects for the generated materials (frostbite, smiting, vampiric, regenerating, energized tools that use Forge Energy, ...).";
+        return "Extras' own Tetra effects for the generated materials (frostbite, smiting, vampiric, regenerating, energized tools that use Forge Energy, ...). Tools that never wear out still settle and gain.";
     }
 
     @Override
@@ -33,6 +33,7 @@ public final class TetraTraitsFeature implements ExtrasFeature {
     @Override
     public void commonSetup() {
         TetraTraits.install();
+        WearlessTools.install();
     }
 
     @Override

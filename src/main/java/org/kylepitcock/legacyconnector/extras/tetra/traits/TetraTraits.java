@@ -40,7 +40,7 @@ import org.slf4j.LoggerFactory;
  * <li>Smiting: 1.5 extra damage per level to undead.</li>
  * <li>Vampiric: heals the wielder 5% of the damage dealt per level, at most a heart per level.</li>
  * <li>Stonebound and Jagged (Tinkers' material traits, Tinkers' own formula): a bonus of 2 ln(damage taken / 72 + 1) per level;
- * Stonebound adds it to mining speed and takes it from attack damage, Jagged the other way round.</li>
+ * Stonebound adds it to mining speed and takes it from attack damage, Jagged the other way round. With durability off the tool counts as half worn ({@link WearlessTools}).</li>
  * <li>Regenerating: while held and not swinging, a quarter of the ticks repair one point per level.</li>
  * <li>Prosperous: Fortune and Looting of its level (at most V), as the mods that give it do (Chromastone, steeleaf).</li>
  * </ul>
@@ -121,10 +121,11 @@ public final class TetraTraits {
 
     /** Tinkers' calcStoneboundBonus: 2 ln(damage / 72 + 1) times the stonebound level (jagged counts negative). */
     private static float shoddy(ItemStack stack) {
-        if (!modular(stack) || !stack.isDamageableItem()) return 0.0F;
+        if (!modular(stack)) return 0.0F;
         int level = level(stack, OwnEffects.STONEBOUND) - level(stack, OwnEffects.JAGGED);
-        if (level == 0 || stack.getDamageValue() <= 0) return 0.0F;
-        return (float) (2.0 * Math.log(stack.getDamageValue() / 72.0 + 1.0)) * level;
+        if (level == 0) return 0.0F;
+        int wear = WearlessTools.wear(stack.isDamageableItem(), stack.getDamageValue(), stack.getMaxDamage());
+        return (float) (2.0 * Math.log(wear / 72.0 + 1.0)) * level;
     }
 
     private static void incoming(LivingIncomingDamageEvent event) {
