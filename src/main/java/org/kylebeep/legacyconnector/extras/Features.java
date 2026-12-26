@@ -23,6 +23,7 @@ public final class Features {
             new org.kylebeep.legacyconnector.extras.create.CreateMachineRecipesFeature(),
             new org.kylebeep.legacyconnector.extras.ports.PortFixesFeature(),
             new org.kylebeep.legacyconnector.extras.thaumcraft.ThaumcraftMergeFeature(),
+            new org.kylebeep.legacyconnector.extras.ores.ModernOreShapesFeature(),
             new org.kylebeep.legacyconnector.extras.thaumcraft.ModernAspectsFeature(),
             new org.kylebeep.legacyconnector.extras.pehkui.PehkuiSpeedupFeature(),
             new org.kylebeep.legacyconnector.extras.sable.SableSaveLockFeature(),
