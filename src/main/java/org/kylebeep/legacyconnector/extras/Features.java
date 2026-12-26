@@ -27,6 +27,7 @@ public final class Features {
             new org.kylebeep.legacyconnector.extras.pehkui.PehkuiSpeedupFeature(),
             new org.kylebeep.legacyconnector.extras.sable.SableSaveLockFeature(),
             new org.kylebeep.legacyconnector.extras.chromaticraft.PylonTagFeature(),
+            new org.kylebeep.legacyconnector.extras.chromaticraft.CaveCrystalFeature(),
             new org.kylebeep.legacyconnector.extras.witchery.GentleTownWallFeature());
 
     private Features() {}
