@@ -23,7 +23,7 @@
 #   toolEfficiency 0 when toolLevel is -
 #   required       requiredTools as tool:tier, e.g. hammer_dig:minecraft:gold or cut:minecraft:gold; - for none
 #   effects        name=level or name=level/strength, ';' separated; - for none. Keys exist in Tetra (ItemEffect) or the layer
-#                  (TetraTraits: frostbite irradiated smiting vampiric jagged stonebound regenerating prosperous; EnergizedTools: energized)
+#                  (TetraTraits: frostbite irradiated smiting vampiric jagged stonebound regenerating prosperous; EnergizedTools: energized; betweenlands_tools: mirebound)
 #   improvements   name=level, ';' separated (Tetra: workable, arrested, hollow); - for none
 #   textures       Tetra texture variants, ',' separated, first wins
 #   route          cheapest way to get it, its rank; research details in the wiki page
@@ -261,7 +261,7 @@ arsmagica2:moonstone	gem	5.7	2.6	0	1050	2	2	144	minecraft:iron	7.6	hammer_dig:mi
 botania:mana_diamond	gem	6.5	2.9	0	1850	2	2	126	minecraft:diamond	8.8	hammer_dig:minecraft:stone	stabilizing=15	-	shiny,crude	R3: Botania mana diamond, a diamond soaked with 10k mana in a pool: a diamond and a little more
 botania:dragonstone	gem	7.4	2.9	0	2300	2	3	156	minecraft:diamond	10	hammer_dig:minecraft:stone	stabilizing=25	-	shiny,crude	R4: Botania dragonstone, a diamond traded through the Alfheim portal (core needs terrasteel)
 abyssalcraft:shadowgem	gem	5.5	2.4	0	900	2	2	96	minecraft:iron	7.2	hammer_dig:minecraft:stone	-	-	shiny,crude	R2: AbyssalCraft shadow gem, crafted from shadow shards of the Darklands' shadow creatures
-thebetweenlands:valonite_shard	gem	6.8	2.9	0	2500	2	2	84	minecraft:diamond	9.2	hammer_dig:minecraft:stone	-	-	shiny,crude	R3 (top): Betweenlands valonite ore in the deep pitstone layer; BL's valonite tools: 2500 uses, speed 8, harvest 3 -> its diamond
+thebetweenlands:valonite_shard	gem	6.8	2.9	0	2500	2	2	84	minecraft:diamond	9.2	hammer_dig:minecraft:stone	mirebound=1	-	shiny,crude	R3 (top): Betweenlands valonite ore in the deep pitstone layer; BL's valonite tools: 2500 uses, speed 8, harvest 3 -> its diamond
 lotr:gemsbokhide,lotr:item.gemsbokhide	skin	3.5	1.8	4.8	350	1	5	99	-	0	cut:minecraft:gold	-	-	skin,crude,default	R3: LOTR gemsbok, Harad; as Tetra's leather
 lotr:lionfur,lotr:item.lionfur	skin	3.8	1.7	5.2	410	1	6	111	-	0	cut:minecraft:gold	-	-	skin,crude,default	R3: LOTR lions, Harad
 lotr:wargfur,lotr:item.wargfur	skin	4	1.9	5	450	1	6	99	-	0	cut:minecraft:gold	-	-	skin,crude,default	R3: LOTR wargs (orc mounts); thick fur
@@ -287,7 +287,7 @@ pastel:onyx_shard	gem	5.8	2.8	0	1200	2	2	96	minecraft:iron	7.6	hammer_dig:minecr
 pastel:moonstone_shard	gem	7.2	2.8	0	2100	2	3	144	minecraft:diamond	10	hammer_dig:minecraft:stone	-	-	shiny,crude	R4: Pastel moonstone, the Deeper Down dimension; hidden until revealed
 pastel:pure_malachite	gem	10	3	0	3800	2	4	180	minecraft:netherite	14	hammer_dig:minecraft:iron	-	-	shiny,crude	R5: Pastel pure malachite (malachite purified in its shrines); Pastel's malachite tools: 1536 uses, speed 14, netherite tier, enchantability 20; hidden until revealed
 pastel:dragonbone_chunk	bone	7.8	2	5.5	2200	1	8	144	minecraft:diamond	9.8	hammer_dig:minecraft:stone	-	-	bone,crude	R4: Pastel dragonbone, preserved giant bones that only its late tools break; hidden until revealed
-octine	metal	6	3.6	3.3	900	2	6	84	minecraft:iron	7.8	hammer_dig:minecraft:gold	-	-	metal,default	R3: Betweenlands octine ore (deeper layers), smelted; BL's octine tools: 900 uses, speed 6, harvest 2 (iron)
+octine	metal	6	3.6	3.3	900	2	6	84	minecraft:iron	7.8	hammer_dig:minecraft:gold	mirebound=1	-	metal,default	R3: Betweenlands octine ore (deeper layers), smelted; BL's octine tools: 900 uses, speed 6, harvest 2 (iron)
 # --- LC Test Pack (2026-12-18): Ender IO 1.12.2 and Endergy, Twilight Forest 1.12.2 (no Tetranomicon in the pack), Immersive Engineering and
 #     Intelligence, Astral Sorcery, Atum 2, the Aether (1.7.10), Create, Create Big Cannons, Iron's Spells, Thermal tin/signalum/lumium
 tin	metal	4	3.6	2.4	200	1	5	42	minecraft:stone	4.5	hammer_dig:minecraft:wood	-	workable=1	metal,default	R1: TF tin ore (8 veins of 8, y 20-55) or ElectriCraft's (8 of 8), furnace; soft like lead but light; TF gave it tools

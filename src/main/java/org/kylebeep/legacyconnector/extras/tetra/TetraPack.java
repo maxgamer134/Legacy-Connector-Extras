@@ -163,6 +163,7 @@ public final class TetraPack {
             for (String[] t : OwnEffects.NAMES) {
                 lang.addProperty("tetra.stats." + t[0], t[1]);
                 lang.addProperty("tetra.stats." + t[0] + ".tooltip", t[2]);
+                lang.addProperty("tetra.stats." + t[0] + ".tooltip_short", t[2]);
             }
             lang.addProperty(OwnEffects.ENERGY_LINE, "Energy: %s / %s FE");
         }

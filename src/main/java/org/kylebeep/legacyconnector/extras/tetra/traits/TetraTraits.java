@@ -65,7 +65,7 @@ public final class TetraTraits {
     private TetraTraits() {}
 
     /** Resolves Tetra's effect lookup; false without Tetra. */
-    static synchronized boolean resolve() {
+    public static synchronized boolean resolve() {
         if (effectLevel != null) return true;
         try {
             Class<?> mod = TetraClasses.find("se.mickelus.tetra.items.modular.IModularItem").orElse(null);
@@ -86,12 +86,12 @@ public final class TetraTraits {
         return modular != null && modular.isInstance(item);
     }
 
-    static boolean modular(ItemStack stack) {
+    public static boolean modular(ItemStack stack) {
         return modular != null && !stack.isEmpty() && modular.isInstance(stack.getItem());
     }
 
     /** The level of a Tetra effect on the stack (0 for anything that is no modular item). */
-    static int level(ItemStack stack, String key) {
+    public static int level(ItemStack stack, String key) {
         if (!modular(stack)) return 0;
         try {
             Object effect = EFFECTS.computeIfAbsent(key, k -> {

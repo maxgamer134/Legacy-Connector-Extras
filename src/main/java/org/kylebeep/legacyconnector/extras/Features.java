@@ -13,6 +13,7 @@ public final class Features {
             new org.kylebeep.legacyconnector.extras.tetra.cloaks.TetraCloaksFeature(),
             new org.kylebeep.legacyconnector.extras.tetra.TetraModelTypesFeature(),
             new org.kylebeep.legacyconnector.extras.tinkers.TinkersMetalsFeature(),
+            new org.kylebeep.legacyconnector.extras.betweenlands.BetweenlandsToolsFeature(),
             new org.kylebeep.legacyconnector.extras.machines.MachineRecipesFeature(),
             new org.kylebeep.legacyconnector.extras.create.CreateMachineRecipesFeature(),
             new org.kylebeep.legacyconnector.extras.twins.VersionTwinsFeature(),

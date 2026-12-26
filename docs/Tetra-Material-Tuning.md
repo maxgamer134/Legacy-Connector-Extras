@@ -81,6 +81,7 @@ layer's `TetraTraits` and `EnergizedTools`). Levels add up over every part made 
 | regenerating | repairs level points on a quarter of the ticks while held and not swinging | 1 |
 | stonebound / jagged | Tinkers' formula: 2 ln(uses / 72 + 1) per level, with the uses Tetra counts since the last honing instead of the damage | 1 |
 | energized | holds Forge Energy, spent instead of durability | 1 (gelid enderium and rod: 2) |
+| mirebound | the tool is not weakened in The Betweenlands (feature `betweenlands_tools`); any level | 1 (octine, valonite and its socket) |
 
 **Source traits.** An effect is given only where the source mod's own trait description matches a Tetra effect. A trait
 named like a Tetra effect is not enough. TAIGA's Crushing drops sand and gravel from stone, so it is no Tetra Crushing.

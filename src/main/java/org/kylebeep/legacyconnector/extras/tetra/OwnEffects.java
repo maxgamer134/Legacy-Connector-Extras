@@ -19,9 +19,11 @@ public final class OwnEffects {
     public static final String REGENERATING = "regenerating";
     public static final String PROSPEROUS = "prosperous";
     public static final String ENERGIZED = "energized";
+    /** Read by the feature {@code betweenlands_tools}: the tool is not weakened in The Betweenlands. */
+    public static final String MIREBOUND = "mirebound";
 
     /** All of them, in tooltip order. */
-    public static final List<String> ALL = List.of(FROSTBITE, IRRADIATED, SMITING, VAMPIRIC, JAGGED, STONEBOUND, REGENERATING, PROSPEROUS, ENERGIZED);
+    public static final List<String> ALL = List.of(FROSTBITE, IRRADIATED, SMITING, VAMPIRIC, JAGGED, STONEBOUND, REGENERATING, PROSPEROUS, ENERGIZED, MIREBOUND);
 
     /** Lang key of the energy tooltip line ("Energy: %s / %s FE"). */
     public static final String ENERGY_LINE = "legacyconnector_extras.tetra.energy";
@@ -36,7 +38,8 @@ public final class OwnEffects {
             {STONEBOUND, "Stonebound", "Mines faster but hits softer the more worn it is"},
             {REGENERATING, "Regenerating", "Repairs itself while held"},
             {PROSPEROUS, "Prosperous", "Fortune for the blocks it breaks and Looting for the mobs it kills"},
-            {ENERGIZED, "Energized", "Holds Forge Energy and spends it instead of durability while charged"}};
+            {ENERGIZED, "Energized", "Holds Forge Energy and spends it instead of durability while charged"},
+            {MIREBOUND, "Mirebound", "Keeps its full strength in The Betweenlands"}};
 
     private OwnEffects() {}
 }
