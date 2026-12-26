@@ -175,4 +175,25 @@ class TownWallPlanTest {
         plan(line(5), (i, j) -> 63);
         assertEquals(77, TownWallPlan.top(line(5), 2, 2, 60, 77));
     }
+
+    @Test
+    void aColumnBeginsAboveItsOwnGround() {
+        byte[][] grid = plan(line(60), (i, j) -> i < 30 ? 63 : 80);
+        assertEquals(63, TownWallPlan.start(grid, 10, 2, 70));
+        assertEquals(80, TownWallPlan.start(grid, 45, 2, 70)); // above the post's 70: the mod built nothing here
+        assertEquals(1, TownWallPlan.floor(grid, 45, 2));
+        assertEquals(70, TownWallPlan.start(line(60), 10, 2, 70), "another village's grid is not answered");
+    }
+
+    @Test
+    void overACaveTheSearchEndsAtTheRims() {
+        IntBinaryOperator land = (i, j) -> i <= 20 ? 63 : i >= 50 ? 73 : 66;
+        byte[][] grid = plan(line(70), (i, j) -> i > 20 && i < 50 ? 10 : land.applyAsInt(i, j), land);
+        for (int i = 22; i < 49; i++) {
+            int foot = TownWallPlan.floor(grid, i, 2);
+            assertTrue(foot >= 62 && foot <= 72, "foot " + foot + " at " + i);
+            assertEquals(foot + 1, TownWallPlan.start(grid, i, 2, 70));
+        }
+        assertEquals(1, TownWallPlan.floor(grid, 10, 2));
+    }
 }

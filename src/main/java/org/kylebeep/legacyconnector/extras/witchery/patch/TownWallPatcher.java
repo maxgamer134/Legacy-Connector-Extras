@@ -14,16 +14,16 @@ import org.objectweb.asm.tree.MethodNode;
 import org.objectweb.asm.tree.VarInsnNode;
 
 /**
- * Witchery's {@code placeWalls} asks {@code GentleTownWall} for the top of each column, right after it noted the column's foot
- * ({@code int foot = y;}) and before it notes the top or places a block. Legacy Connector's own change of the same method (the wall follows the
- * land) runs after the patchers and works on instructions this leaves as they are. Only the JDK, ASM and the loader API (it runs in the loader).
+ * Witchery's {@code placeWalls} asks {@code GentleTownWall} for three values: where a column's search for the ground begins (the mod: the
+ * post's height) and ends (1), and the column's top, right after it noted the foot ({@code int foot = y;}) and before it places a block. All else
+ * stays the mod's code. A build of the mod whose method looks different is left alone. Only the JDK, ASM and the loader API (it runs in the loader).
  */
 public final class TownWallPatcher implements LegacyClassPatcher {
     public static final String KEY = "witchery_gentle_town_wall";
     public static final String WALL = "com/emoniph/witchery/worldgen/WorldHandlerVillageDistrict$Wall";
     private static final String HOOK = "org/kylebeep/legacyconnector/extras/witchery/GentleTownWall";
-    /** Local variables of {@code placeWalls} in 0.24.1: the grid and its place in the world, the column, its foot and its top. */
-    private static final int GRID = 11, MIN_X = 7, MIN_Z = 8, I = 21, J = 22, X = 31, Z = 32, Y = 34, TOP = 36, FOOT = 38;
+    /** Local variables of {@code placeWalls} in 0.24.1: the grid and its place in the world, the column, its start, its foot and its top. */
+    private static final int GRID = 11, MIN_X = 7, MIN_Z = 8, I = 21, J = 22, X = 31, Z = 32, POST_Y = 3, Y = 34, TOP = 36, FOOT = 38;
     private volatile boolean on = true;
 
     @Override
@@ -47,10 +47,26 @@ public final class TownWallPatcher implements LegacyClassPatcher {
         for (MethodNode m : node.methods) {
             if (!m.name.equals("placeWalls") || !m.desc.contains("/World;Ljava/util/List;III")) continue;
             AbstractInsnNode foot = only(m, new int[][] {{Opcodes.ILOAD, Y}, {Opcodes.ISTORE, FOOT}});
+            AbstractInsnNode start = only(m, new int[][] {{Opcodes.ILOAD, POST_Y}, {Opcodes.ISTORE, Y}});
+            AbstractInsnNode search = only(m, new int[][] {{Opcodes.ILOAD, Y}, {Opcodes.ICONST_1, -1}, {Opcodes.IF_ICMPLE, -1}});
             // another build of the mod: its locals may mean something else
-            if (foot == null || only(m, new int[][] {{Opcodes.ILOAD, Y}, {Opcodes.BIPUSH, -1}, {Opcodes.IADD, -1}, {Opcodes.ISTORE, TOP}}) == null
+            if (foot == null || start == null || search == null || only(m, new int[][] {{Opcodes.ILOAD, Y}, {Opcodes.BIPUSH, -1}, {Opcodes.IADD, -1}, {Opcodes.ISTORE, TOP}}) == null
                     || only(m, new int[][] {{Opcodes.ILOAD, MIN_X}, {Opcodes.ILOAD, I}, {Opcodes.IADD, -1}, {Opcodes.ISTORE, X}}) == null
                     || only(m, new int[][] {{Opcodes.ILOAD, MIN_Z}, {Opcodes.ILOAD, J}, {Opcodes.IADD, -1}, {Opcodes.ISTORE, Z}}) == null) return List.of();
+            AbstractInsnNode post = before(start), one = before(search);
+            InsnList from = new InsnList();
+            from.add(new VarInsnNode(Opcodes.ALOAD, 0));
+            from.add(new VarInsnNode(Opcodes.ALOAD, GRID));
+            for (int local : new int[] {I, J, MIN_X, MIN_Z}) from.add(new VarInsnNode(Opcodes.ILOAD, local));
+            m.instructions.insertBefore(post, from);
+            m.instructions.insert(post, new MethodInsnNode(Opcodes.INVOKESTATIC, HOOK, "start", "(Ljava/lang/Object;[[BIIIII)I", false));
+            InsnList floor = new InsnList();
+            floor.add(new VarInsnNode(Opcodes.ALOAD, GRID));
+            floor.add(new VarInsnNode(Opcodes.ILOAD, I));
+            floor.add(new VarInsnNode(Opcodes.ILOAD, J));
+            floor.add(new MethodInsnNode(Opcodes.INVOKESTATIC, HOOK, "floor", "([[BII)I", false));
+            m.instructions.insertBefore(one, floor);
+            m.instructions.remove(one);
             InsnList ask = new InsnList();
             ask.add(new VarInsnNode(Opcodes.ALOAD, 0));
             ask.add(new VarInsnNode(Opcodes.ALOAD, GRID));
@@ -59,9 +75,14 @@ public final class TownWallPatcher implements LegacyClassPatcher {
             ask.add(new VarInsnNode(Opcodes.ISTORE, TOP));
             m.instructions.insert(foot, ask);
             m.maxStack = Math.max(m.maxStack, 8);
-            return List.of("Village walls climb hills in longer level pieces");
+            return List.of("Village walls go over hills and caves, in longer level pieces");
         }
         return List.of();
+    }
+
+    private static AbstractInsnNode before(AbstractInsnNode at) {
+        do at = at.getPrevious(); while (at.getOpcode() < 0);
+        return at;
     }
 
     /** The last instruction of the one place with these opcodes and locals (-1: an instruction without one), or null. */

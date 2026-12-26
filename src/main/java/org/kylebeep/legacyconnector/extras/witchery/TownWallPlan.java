@@ -23,7 +23,7 @@ final class TownWallPlan {
     static final int UNKNOWN = Integer.MIN_VALUE;
 
     private static WeakReference<byte[][]> planned = new WeakReference<>(null);
-    private static int[][] tops;
+    private static int[][] starts, tops, floors;
 
     private TownWallPlan() {}
 
@@ -46,21 +46,32 @@ final class TownWallPlan {
         return planned.get() == grid;
     }
 
+    /** The height a column's search for the ground begins at: above its own ground, {@code postY} (the mod's) where nothing is known of it. */
+    static int start(byte[][] grid, int i, int j, int postY) {
+        return planned.get() != grid || starts[i][j] == UNKNOWN ? postY : starts[i][j];
+    }
+
+    /** The height a column's search for the ground ends at although it found none: 1 in the mod, over a cave the height of the rims. */
+    static int floor(byte[][] grid, int i, int j) {
+        return planned.get() != grid || floors[i][j] == UNKNOWN ? 1 : floors[i][j];
+    }
+
     static int top(byte[][] grid, int i, int j, int base, int top) {
         if (planned.get() != grid || tops[i][j] == UNKNOWN) return top;
         return Math.max(base + LOWEST, tops[i][j]);
     }
 
     static void plan(byte[][] grid, Ground ground) {
-        int[][] from = new int[grid.length][], need = new int[grid.length][], sides = new int[grid.length][];
+        int[][] from = new int[grid.length][], need = new int[grid.length][], sides = new int[grid.length][], floor = new int[grid.length][];
         boolean[][] cave = new boolean[grid.length][];
         for (int i = 0; i < grid.length; i++) {
             from[i] = new int[grid[i].length];
             need[i] = new int[grid[i].length];
             sides[i] = new int[grid[i].length];
+            floor[i] = new int[grid[i].length];
             cave[i] = new boolean[grid[i].length];
             for (int j = 0; j < grid[i].length; j++) {
-                from[i][j] = need[i][j] = sides[i][j] = UNKNOWN;
+                from[i][j] = need[i][j] = sides[i][j] = floor[i][j] = UNKNOWN;
                 if (!wall(grid, i, j)) continue;
                 int y = ground.from(i, j);
                 if (y == UNKNOWN) continue;
@@ -87,10 +98,13 @@ final class TownWallPlan {
                 int y = (int) Math.round(over[i][j]);
                 if (y <= from[i][j]) continue;
                 from[i][j] = y;
+                floor[i][j] = y - 1;
                 need[i][j] = y - 1;
                 sides[i][j] = UNKNOWN;
             }
         }
+        starts = from;
+        floors = floor;
         tops = way(grid, need, sides);
         planned = new WeakReference<>(grid);
     }
@@ -203,7 +217,7 @@ final class TownWallPlan {
     private static final int[][] BESIDE = {{1, 0}, {-1, 0}, {0, 1}, {0, -1}};
 
     /** As the mod's loop: the border of the grid gets no wall. */
-    private static boolean wall(byte[][] grid, int i, int j) {
+    static boolean wall(byte[][] grid, int i, int j) {
         return i > 0 && j > 0 && i < grid.length - 1 && j < grid[i].length - 1 && grid[i][j] >= 2;
     }
 
