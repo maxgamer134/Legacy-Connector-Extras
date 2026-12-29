@@ -39,7 +39,7 @@ class PublicApiOnlyTest {
         java.util.ServiceLoader.load(org.kylebeep.legacyconnector.api.loader.LegacyClassPatcher.class).stream()
                 .forEach(p -> found.add(p.type().getSimpleName()));
         assertTrue(found.containsAll(Set.of("PortPatcher", "ThaumcraftMergePatcher", "ModernAspectsPatcher", "PylonTagPatcher",
-                "TownWallPatcher")), "found: " + found);
+                "CaveCrystalPatcher",                 "TownWallPatcher")), "found: " + found);
     }
 
     @Test

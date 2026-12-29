@@ -30,6 +30,7 @@ public final class ExtrasMod {
         modBus.addListener((RegisterCapabilitiesEvent event) -> each(f -> f.registerCapabilities(event)));
         // always registered (optional on both sides), so the network handshake does not depend on the feature switches
         modBus.addListener(org.kylebeep.legacyconnector.extras.ports.hooks.PortFxPayload::register);
+        modBus.addListener(org.kylebeep.legacyconnector.extras.chromaticraft.CrystalSurfacePayload::register);
         if (FMLEnvironment.dist == Dist.CLIENT) {
             ExtrasClient.register(container);
             modBus.addListener((FMLClientSetupEvent event) -> each(ExtrasFeature::clientSetup));
