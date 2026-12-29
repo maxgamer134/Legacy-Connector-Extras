@@ -45,6 +45,7 @@ final class OreShapeSource implements SpriteSource {
             if (shape != null) shapes.put(s, shape);
         }
         Map<String, String> drawn = new java.util.TreeMap<>();
+        Map<String, List<int[]>> plain = new HashMap<>();
         int sprites = 0;
         for (String folder : new String[] {"textures/block", "textures/blocks"}) {
             for (Map.Entry<ResourceLocation, Resource> e : resources.listResources(folder, l -> l.getPath().endsWith(".png") && OreShapes.isOre(name(l)) && old(l.getNamespace()))
@@ -53,7 +54,7 @@ final class OreShapeSource implements SpriteSource {
                 String kind = OreShapes.kind(name(e.getKey())), named = OreShapes.shape(kind);
                 OreShapes.Shape shape = shapes.get(named);
                 if (shape == null) continue;
-                byte[] png = redrawn(e.getValue(), shape, hosts);
+                byte[] png = redrawn(e.getValue(), shape, shapes, hosts, () -> plain.computeIfAbsent(e.getKey().getNamespace(), n -> plain(resources, n)));
                 if (png == null) continue;
                 Resource made = new Resource(e.getValue().source(), () -> new ByteArrayInputStream(png), e.getValue()::metadata);
                 ResourceLocation id = TEXTURES.fileToId(e.getKey());
@@ -86,19 +87,35 @@ final class OreShapeSource implements SpriteSource {
     }
 
     /** The picture (or strip of them) in the new pattern, null when it stays as it is. */
-    private static byte[] redrawn(Resource texture, OreShapes.Shape shape, List<int[]> hosts) {
+    private static byte[] redrawn(Resource texture, OreShapes.Shape shape, Map<String, OreShapes.Shape> shapes, List<int[]> hosts,
+            java.util.function.Supplier<List<int[]>> rocks) {
         try (InputStream in = texture.open(); NativeImage image = NativeImage.read(in)) {
             if (image.getWidth() != OreShapes.SIZE || image.getHeight() % OreShapes.SIZE != 0) return null;
             for (int f = 0; f < image.getHeight() / OreShapes.SIZE; f++) {
-                OreShapes.Ore ore = OreShapes.read(frame(image, f), hosts);
+                OreShapes.Ore ore = OreShapes.read(frame(image, f), hosts, rocks);
                 if (ore == null) return null;
-                int[] out = OreShapes.draw(ore, shape, ore.host() < 0 ? null : hosts.get(ore.host()), ore.host() == 0);
+                int[] out = OreShapes.draw(ore, ore.shape() == null ? shape : shapes.getOrDefault(ore.shape(), shape));
                 for (int i = 0; i < OreShapes.PIXELS; i++) image.setPixelRGBA(i % OreShapes.SIZE, f * OreShapes.SIZE + i / OreShapes.SIZE, swap(out[i]));
             }
             return image.asByteArray();
         } catch (IOException | RuntimeException e) {
             return null; // the game reports a broken texture itself
         }
+    }
+
+    /** The mod's block textures that are no ores (its rocks are among them). */
+    private static List<int[]> plain(ResourceManager resources, String namespace) {
+        List<int[]> out = new ArrayList<>();
+        for (String folder : new String[] {"textures/block", "textures/blocks"}) {
+            resources.listResources(folder, l -> l.getNamespace().equals(namespace) && l.getPath().endsWith(".png") && !OreShapes.isOre(name(l))).forEach((id, r) -> {
+                try (InputStream in = r.open(); NativeImage image = NativeImage.read(in)) {
+                    if (image.getWidth() == OreShapes.SIZE && image.getHeight() == OreShapes.SIZE) out.add(frame(image, 0));
+                } catch (IOException | RuntimeException e) {
+                    // the game reports a broken texture itself
+                }
+            });
+        }
+        return out;
     }
 
     private static int[] frame(NativeImage image, int frame) {
