@@ -20,8 +20,14 @@ public final class SableSaveLockFeature implements ExtrasFeature {
 
     @Override
     public String description() {
-        return "Sable ships are saved and loaded by one thread at a time, which stops the freeze after assembling a ship with an add-on that saves "
-                + "them on a thread of its own.";
+        return "Sable ships are saved and loaded by one thread at a time, against a freeze after assembling a ship with an add-on that saves ships on "
+                + "a thread of its own. Sable alone does not need it. Off by default.";
+    }
+
+    /** Off: in a game with Sable alone nothing went wrong without the lock; only two threads at once, which takes such an add-on, broke the storage. */
+    @Override
+    public boolean defaultEnabled() {
+        return false;
     }
 
     @Override
