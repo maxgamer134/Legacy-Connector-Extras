@@ -50,7 +50,7 @@ and is checked against this table by a unit test.
 | `witchery_gentle_town_wall` | The wall around Witchery's villages goes over hills: the mod starts the whole wall at the height of the village's middle, so higher ground got no wall. Now every column stands on its own ground, and the top takes the straightest way over the land that leaves the wall 6 to 12 blocks high (at least the mod's 9 at the gates) instead of following every bump. Steep slopes still give a stepped wall. The mouth of a cave is crossed at the height of its rims, like water. Flat land gets the mod's own wall, and walls that stand already do not change. Needs a game restart. | Witchery (1.7.10) | on |
 <!-- features:end -->
 
-**Status:** early. Every feature compiles and its unit tests pass, but only `thaumcraft_modern_aspects`, `chromaticraft_pylon_tag`, `witchery_gentle_town_wall` and `chromaticraft_cave_crystals_anywhere` have been tested in a game yet.
+**Status:** early. Every feature compiles and its unit tests pass, but only `thaumcraft_modern_aspects`, `chromaticraft_pylon_tag`, `witchery_gentle_town_wall`, `chromaticraft_cave_crystals_anywhere`, `modern_ore_shapes` and `item_groups` have been tested in a game yet.
 
 Not available yet, and why: [docs/feasibility.md](docs/feasibility.md) says which features can live here, and [docs/api-requests.md](docs/api-requests.md) lists what Legacy Connector's addon API still has to offer.
 
