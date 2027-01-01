@@ -17,7 +17,13 @@ public final class EnderIOMergeFeature implements ExtrasFeature {
     @Override
     public String description() {
         return "Ender IO 1.7.10 and 1.12.2 installed together: the 1.12.2 SAG Mill, Alloy Smelter, Slice'n'Splice, Vat, Enchanter and Soul Binder also "
-                + "make the 1.7.10 machines' recipes, where 1.12.2 has none of its own (does nothing unless both are installed).";
+                + "make the 1.7.10 machines' recipes, where 1.12.2 has none of its own (does nothing unless both are installed). Off by default.";
+    }
+
+    /** Off: the machines know the added recipes, but nobody has made one of them in a game yet. */
+    @Override
+    public boolean defaultEnabled() {
+        return false;
     }
 
     @Override
