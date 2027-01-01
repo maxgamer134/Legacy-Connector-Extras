@@ -30,7 +30,7 @@ class PublicApiOnlyTest {
     private static final String EXTRAS = "org/kylebeep/legacyconnector/extras/";
     /** The packages of these features (and what they share), each with everything below it. */
     private static final List<String> PACKAGES = List.of("twins/", "ports/", "thaumcraft/", "chromaticraft/", "patching/", "legacy/", "enderio/", "smeltery/",
-            "witchery/");
+            "witchery/", "groups/");
 
     /** The service file is found by the API class's full name: under another one Legacy Connector loads the jar and applies no patch at all. */
     @Test
